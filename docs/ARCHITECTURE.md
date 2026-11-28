@@ -96,7 +96,7 @@ Domain must never reference Application, Adapters, or Drivers.
 | Layer | Namespace | Folder | Role |
 |---|---|---|---|
 | Composition | `Flame_n_Blame_Challenge` | `Assets/_Core/Scripts/` | `Bootstrapper`, `GameUpdater` — build the graph, own the tick, and from the boot scene own the load → session lifetime (D-052); the pause gate that decides whether the tick runs (D-053) |
-| Use Cases | `.UseCases` | `Scripts/UseCases/` | session orchestration (`GamePlaySession`) |
+| Use Cases | `.UseCases` | `Scripts/UseCases/` | session orchestration (`GamePlaySession`), the end-of-run fact (`RunOutcome`) |
 | Domain | `.Domain` | `Scripts/Domain/` | pure game state & rules |
 | Adapters | `.Adapters` | `Scripts/InterfaceAdapters/` | ports, Unity-side implementations, authored ScriptableObjects |
 
@@ -124,27 +124,22 @@ Why: D-016, D-027, D-028, D-030, D-031, D-034, D-038, D-039. Traps: G-012, G-016
 
 Why: D-040…D-052. Traps: G-026, G-027, G-031, G-034, G-035, G-036, G-040.
 
-- One axis: `IgnitionStrength` 0..1 + `CurrentDurability` (HP), **one heat door**
-  `AffectIgnitionStrength(amount)`: the source integrates the amount, `dt` never enters the domain,
-  `FireResistance` scales it inside — one number makes a body hard to ignite **and** hard to douse.
+- One axis: `IgnitionStrength` 0..1 + `CurrentDurability` (HP), **one heat door** `AffectIgnitionStrength(amount)`: the source integrates the
+  amount, `dt` never enters the domain, `FireResistance` scales it inside — one number makes a body hard to ignite **and** hard to douse.
   `MaxBurnIntensity` drives the ramp, the neighbour heat and the HP drain; burn length is its ratio to durability.
-- A stream douses only when `stream × FireResistance > MaxBurnIntensity` (G-034); the amount is
-  **negative** and the sign is the source's (G-031), and the sign picks the cosmetic: a positive contact
-  writes the char front once, on the first ignition; a negative contact plays the splash there (G-035, G-036).
-- The shell **copies** and decides nothing: `FireLevel` → `_Fire`, `Charredness` → `_Burn` (the shader's
-  char axis is `_Burn`), the origin, the extent and its own authored look numbers, through a
-  `MaterialPropertyBlock` on the **shared** material — 24 objects, one shader variant. Particle rates are
-  the shell's numbers; a domain number never sets a particle speed.
-- Spread is a **cursor, not a sweep**: `n = ceil(count/4)` objects per frame, each fed `Σ influence ×
-  elapsed_of_that_object`, so the result is `n`-independent. The shader stays as accepted (D-041, D-042):
-  quantized facets, hard `step` boundaries, no mask texture, no soft particles.
-- Spread heat leaves the domain through the shell's stream door (`IHeatSink`), the **same door the spray
-  uses**, and a visit names the **strongest** in-range neighbour; the shell clamps that direction to the mesh
-  face it faces. The adjacency is built once — props never move — so a frame pays table reads, no distance
-  (D-052).
-- The **one** puff pool is injected at composition; a per-prop pool multiplies the budget (G-040). A shell
-  that grows fire, decays heat on a timer, counts pulses, or picks the sign of a stream has business
-  rules in it.
+- A stream douses only when `stream × FireResistance > MaxBurnIntensity` (G-034); the amount is **negative** and the sign is the source's
+  (G-031), and the sign picks the cosmetic: a positive contact writes the char front once, on the first ignition; a negative contact plays the
+  splash there (G-035, G-036).
+- The shell **copies** and decides nothing: `FireLevel` → `_Fire`, `Charredness` → `_Burn` (the shader's char axis is `_Burn`), the origin, the
+  extent and its own authored look numbers, through a `MaterialPropertyBlock` on the **shared** material — 24 objects, one shader variant.
+  Particle rates are the shell's numbers; a domain number never sets a particle speed.
+- Spread is a **cursor, not a sweep**: `n = ceil(count/4)` objects per frame, each fed `Σ influence × elapsed_of_that_object`, so the result is
+  `n`-independent. The shader stays as accepted (D-041, D-042): quantized facets, hard `step` boundaries, no mask texture, no soft particles.
+- Spread heat leaves the domain through the shell's stream door (`IHeatSink`), the **same door the spray uses**, and a visit names the **strongest**
+  in-range neighbour; the shell clamps that direction to the mesh face it faces. The adjacency is built once — props never move, so a frame pays
+  table reads, no distance (D-052).
+- The **one** puff pool is injected at composition; a per-prop pool multiplies the budget (G-040). A shell that grows fire, decays heat on a
+  timer, counts pulses, or picks the sign of a stream has business rules in it.
 
 ### Who owns the tick
 
@@ -152,13 +147,14 @@ Why: D-040…D-052. Traps: G-026, G-027, G-031, G-034, G-035, G-036, G-040.
   registered `IUpdatable` **in registration order**, which **is** the execution-order contract (never
   Script Execution Order). Safe removal during iteration (staged queue + swap-remove).
 - Today's order: the composition root ticks `PlayerInputMain` itself, ahead of the global updater (D-053), then
-  `GamePlaySession.StartGamePlay()` registers `Player → PlayerMotor → BurnSystem` — pools constructed first.
-  Inside the burn system the order is `FireSpreadSystem → BurnableObject + BurnableShell pairs`: the spread runs
-  first, writing heat through the shell's stream door, the body ticks the burn, the shell copies what the body
-  decided this tick (D-013, D-055).
+  `GamePlaySession.StartGamePlay()` registers `Player → PlayerMotor → BurnSystem → RunOutcome` — pools constructed first, and the outcome reads the
+  burnables the bodies **just ticked**: it counts `IsBurning` over the list it was given, because "no fire left on the map" is an aggregate no Unity
+  event reports. Inside the burn system the order is `FireSpreadSystem → BurnableObject + BurnableShell pairs`: the spread runs
+  first, writing heat through the shell's stream door, the body ticks the burn, the shell copies what the body decided this tick (D-013, D-055).
 - The gate: the root ticks the input **every frame, with no state check** and the session graph **only while the
-  flow says Playing**, so a pause fact stays fresh while the world is frozen (D-053). Pausing is one state check,
-  not a second loop. A removal is staged, so a teardown that gates the tick **flushes** the queue (G-044).
+  flow says Playing**, so a pause fact stays fresh while the world is frozen (D-053). Pausing is one state check, not a second loop, and the same
+  shape drives the flow from the ended-run fact: the root asks the session for the fact, it holds no rule itself. A removal is staged, so a teardown
+  that gates the tick **flushes** the queue (G-044).
 - **No fixed step** (D-018): integration is dt-driven; frame-rate independence is asserted at `dt = 1/60, 1/30, 1/120` within 5%. Re-opens only as a new decision.
 
 ### Unity boundary

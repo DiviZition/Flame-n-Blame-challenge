@@ -18,34 +18,24 @@ done on web. Until B-001 is fixed the honest line is *editor-verified, web-unver
 
 ## Bugs
 
-- [ ] **B-001** `Open` — **WebGL has no render pipeline.** The quality levels bind a deleted
-  `Mobile_RPAsset`, and `Web_RPAsset` sits on a level that excludes WebGL, with no fallback in
-  `GraphicsSettings` — a web build renders magenta while the editor looks fine. Fix: a WebGL level on
-  `Web_RPAsset`, then re-cut the levels for web (G-010, D-009). Every web measurement is worthless until then.
-- [x] **B-003** `Verified 2026-11-20` — **the spray-saturation test was unpassable by construction:** a
-  window at the start of an exponential ramp compared against the asymptote fails at any τ, and the cap sat
-  above the force/drag equilibrium, so the clamp was never exercised. Fixed by D-027: the analytic
-  equilibrium, the monotone series, the plateau inside 3τ, plus a case with the equilibrium above the cap.
-- [ ] **B-004** `Open` — **`PlayerMotor` is attached to nothing.** The scene has no `Player` GameObject, so
-  nothing moves in Play Mode: the tick runs, the domain computes velocity, no shell consumes it. The same
-  work as the first item below.
-- [x] **B-002** `Verified 2026-11-20` — the tree did not compile (two duplicate `ForcePreset` drafts,
-  `using NUnit.Framework` in the runtime asmdef, a dangling statement in `Bootstrapper`). Fixed by D-016.
-  `autoRefresh` is **disabled**, so the CLI recompile gate after every edit is the standing check.
+- [ ] **B-001** `Open` — **WebGL has no render pipeline:** the quality levels bind a deleted `Mobile_RPAsset`,
+  so a web build renders magenta. Fix: bind `Web_RPAsset` to a WebGL level and re-cut for web (G-010, D-009).
+- [x] **B-003** `Verified 2026-11-20` — the saturation test compared an early ramp window with the asymptote, so
+  it failed at any τ, and the cap sat above the force/drag equilibrium, never exercised. Fixed by D-027.
+- [ ] **B-004** `Open` — **`PlayerMotor` is attached to nothing.** No `Player` GameObject in the scene, so nothing
+  moves in Play Mode: the tick runs, the domain computes velocity, no shell consumes it.
+- [x] **B-002** `Verified 2026-11-20` — the tree did not compile: duplicate `ForcePreset` drafts, a test `using` in the
+  runtime asmdef, a dangling statement in `Bootstrapper`). Fixed by D-016; the CLI gate is the standing check.
 
 ## Now (blocking, in this order)
 
-- [ ] **B-004:** `ResourceSpawner.SpawnPlayer()` instantiates `Player.prefab` at the prefab's own origin and
-  ignores `/=== World/Player Spawn Point`, so the player starts far from the hydrant and never touches its
-  trigger. Fix: place the clone at the spawn point (the spawner owns the position, the prefab keeps its
-  origin).
-- [ ] **Recover the design contract files** (`TDD.md`, `Preproduction.md`) into the repo, or delete every
-  reference to them — today the contract exists only as D-008 + `../README.md`.
+- [ ] **B-004:** `SpawnPlayer()` instantiates `Player.prefab` at the prefab's own origin and ignores
+  `/=== World/Player Spawn Point`, so the player starts far from the hydrant. Fix: the spawner owns the position.
+- [ ] **Recover the design contract files** (`TDD.md`, `Preproduction.md`) into the repo, or delete the references.
 - [ ] **Push UseCases** (the sources side, D-027's second half): `PushDirector` in UseCases +
   `HydrantLaunchUseCase` (timed, curve), `JumpUseCase` (timed, the gate moves here from `PlayerMotion`),
-  `SprayShoveUseCase`, `ImpulseKickUseCase` (one-shot, no duration). Each owns its trigger and conditions;
-  the simulation stays free of any player knowledge. Order in the updater: input → use cases → player →
-  shell.
+  `SprayShoveUseCase`, `ImpulseKickUseCase` (one-shot). Each owns its trigger and conditions; the simulation
+  stays free of any player knowledge. Order: input → use cases → player → shell.
 - [ ] **Play checks (5)**, each made by the user playing (G-025 — the CLI is a facts tool, it does not
   capture): (a) launch direction follows the hydrant's rotation, not the player's facing; (b) the player keeps
   moving after a 2 s preset ends; (c) velocity dies on **landing**, not in mid-air; (d) input steers in flight
@@ -55,7 +45,7 @@ done on web. Until B-001 is fixed the honest line is *editor-verified, web-unver
 - [ ] **Fire tests after the feel verdict** (D-026). The lab stand is deleted (D-048), so the look and the
   preset numbers are the user's call, made by playing props that burn.
 - [ ] **Fire spread budget** (D-052): 24 props, adjacency built once at composition (in-range pairs only),
-  6 visits a frame × ~8 neighbours ≈ 48 table reads, no distance, no per-frame allocation.
+  6 visits a frame × ~8 neighbours, no distance, no per-frame allocation.
 - [ ] **Play check:** a prop ignited by a neighbour starts its char front on the face turned to that fire
   (the user's eyes, G-025), once the stream door and the adjacency land.
 - [ ] **Play check:** fire shows only on unburnt surface — a fully burnt prop keeps just the front line, and
@@ -84,7 +74,8 @@ done on web. Until B-001 is fixed the honest line is *editor-verified, web-unver
 - [ ] **Launch UI perf budget (WebGL, D-007), written before code:** one overlay canvas, ≤12 UI elements,
   one EventSystem, one static TMP mesh, no `Update()` on the shell, ≤4 live tweens (open/close/hover/press),
   no per-frame allocation.
-- [ ] Goal: extinguish the house and walk out (scoring stays deferred, D-008)
+- [ ] Goal: extinguish the house and walk out; [x] built: the score, the grade and the end-of-run fact (`RunScoring`,
+  `RunOutcome`, D-059) — **needs the user's play verdict**, then its tests
 
 ## Phase 2 — extinguisher, the main system (pillar 2)
 

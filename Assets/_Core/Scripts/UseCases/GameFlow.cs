@@ -1,13 +1,18 @@
+using Flame_n_Blame_Challenge.Domain;
 using System;
 
 namespace Flame_n_Blame_Challenge.UseCases
 {
-    /// Launch, pause and restart as rules only: which request is legal in which state, and what a legal
-    /// request raises. No Unity types, no timers, no scene knowledge — RestartRequested is the fact the
+    /// Launch, pause, restart and the run's result as rules only: which request is legal in which state, and what
+    /// a legal request raises. No Unity types, no timers, no scene knowledge — RestartRequested is the fact the
     /// composition root acts on, and the new load lands on Briefing (D-053).
     public class GameFlow
     {
         public GameFlowState State { get; private set; } = GameFlowState.Briefing;
+
+        /// The grade the run ended with, kept for the result window. It is written by the one legal request
+        /// (`RequestResult`), so there is no place it can be set from a stale state (D-059).
+        public RunGrade Grade { get; private set; }
 
         public event Action<GameFlowState> StateChanged;
         public event Action RestartRequested;
@@ -35,6 +40,17 @@ namespace Flame_n_Blame_Challenge.UseCases
                 return;
 
             EnterState(GameFlowState.Playing);
+        }
+
+        /// The run ended: the only legal source is Playing, and the grade comes from the session's fact, not from
+        /// here. A request from any other state is a no-op, like every other one (D-053, D-059).
+        public void RequestResult(RunGrade grade)
+        {
+            if (State != GameFlowState.Playing)
+                return;
+
+            Grade = grade;
+            EnterState(GameFlowState.Result);
         }
 
         /// A restart is dispose + load again, so the flow returns to Briefing for the new scene.

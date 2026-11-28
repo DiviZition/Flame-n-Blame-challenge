@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: FlameNBlame::Flame_n_Blame_Challenge.Adapters.GameSettings
   _physics: {fileID: 11400000, guid: 2a36b30958de2a947be33fb8f9526a8a, type: 2}
   _control: {fileID: 11400000, guid: 9dcd188330afa884dbed65e1140f4a56, type: 2}
+  _score: {fileID: 11400000, guid: 4ad09b6de7041f245ba1c8b26054acf3, type: 2}

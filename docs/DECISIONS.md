@@ -1,10 +1,10 @@
 # DECISIONS.md — Decision Log
 
-Two jobs: §Current structure (the state map, rewritten freely) and the log D-001…D-054 — the *why* of non-obvious calls, so they are not re-litigated.
+Two jobs: §Current structure (the state map, rewritten freely) and the log D-001…D-059 — the *why* of non-obvious calls, so they are not re-litigated.
 
-**Rules:** one entry = `## D-xxx: title` + `**Date · Status · supersede**` + `Decision:` + `Why:`, **≤ 10 lines per entry, ≤ 400 for the file, ≤ 320 chars per line.** Log only the non-obvious: obvious, reversible, no system impact → not logged. **Entries are editable** — Decision and Why state the
-rule as it stands today, history is in git (`git log --follow docs/DECISIONS.md`), a supersede is a name in the Status line, never a retelling. **Never in this file:** measured numbers, gate outputs, test counts, file lists, CLI commands, scene coordinates, probe values — they go to the commit body
-and `TODO.md`.
+**Rules:** one entry = `## D-xxx: title` + `**Date · Status · supersede**` + `Decision:` + `Why:`, **≤ 10 lines per entry, ≤ 400 for the file, ≤ 320 chars per line.** Log only the non-obvious: obvious, reversible, no system impact → not logged. **Entries are editable** — Decision and Why state the rule
+as it stands today, history is in git (`git log --follow docs/DECISIONS.md`), a supersede is a name in the Status line, never a retelling. **Never in this file:** measured numbers, gate outputs, test counts, file lists, CLI commands, scene
+coordinates, probe values — they go to the commit body and `TODO.md`.
 
 ---
 
@@ -16,30 +16,34 @@ as **EditMode** on code (D-026).
 **Layers ↔ folders ↔ namespaces** (`Assets/_Core/Scripts/`): Composition `Flame_n_Blame_Challenge` at the root; UseCases `.UseCases`; Domain `.Domain` in `Domain/`; Adapters `.Adapters` in `InterfaceAdapters/` (D-014, D-012).
 Inside `Domain/` and `InterfaceAdapters/`, entity subfolders `Player/`, `Burnables/`, `Push/` group the scripts; Adapters also has `Core/` (shared ports, settings, spawn). Namespaces unchanged.
 
-**Domain:** `Player`, `PlayerMotion`, `PlayerMovement`, `PlayerLookRotator`, `ActivePush`, `PushType`, `IPushPreset`, `ImpulsePresetData`, `SustainedPresetData`, `PushPresetData`, `BurnableSystem` (`IBurnable`, `BurnableObject`, `IBurnablePreset`, `BurnablePreset`), `FireSpreadSystem`, `IHeatSink`.
+**Domain:** `Player`, `PlayerMotion`, `PlayerMovement`, `PlayerLookRotator`, `ActivePush`, `PushType`, `IPushPreset`, `ImpulsePresetData`, `SustainedPresetData`, `PushPresetData`, `BurnableSystem` (`IBurnable`, `BurnableObject`, `IBurnablePreset`, `BurnablePreset`),
+`FireSpreadSystem`, `IHeatSink`, `RunGrade`, `RunScoring` — the run's score and grade: a pure rule over a list it is given, no world knowledge (D-059).
 
-**Adapters:** ports `IUpdatable`, `IPlayerInput`, `IGameSettings`, `IPhysicsSettings`, `IControlSettings`, `IPushPresets`; `PlayerInputMain`, `GameSettings`, `PhysicsSettings`, `PlayerControlSettings`, `PushPresets`, `ResourceSpawner`, `ResourcesProvider`, `PlayerMotor`, `HydrantPush`,
-`BurnableShell`, `SmokePuffPool`, `ItemSpotsManipulator`, `GameplayUiShell`, `UiButtonFeel`. **UseCases:** `GamePlaySession`, `GameFlow` + `GameFlowState` (plain C#, no Unity types, D-053).
+**Adapters:** ports `IUpdatable`, `IPlayerInput`, `IGameSettings`, `IPhysicsSettings`, `IControlSettings`, `IPushPresets`, `IScoreSettings`; `PlayerInputMain`, `GameSettings`, `PhysicsSettings`, `PlayerControlSettings`, `ScoreSettings`, `PushPresets`, `ResourceSpawner`,
+`ResourcesProvider`, `PlayerMotor`, `HydrantPush`, `BurnableShell`, `SmokePuffPool`, `ItemSpotsManipulator`, `GameplayUiShell`, `UiButtonFeel`. **UseCases:** `GamePlaySession`, `GameFlow` + `GameFlowState` (plain C#, no Unity types, D-053), and
+`RunOutcome` — the end-of-run fact the flow is driven from (D-059).
 
-**Authored assets:** `Game Settings.asset` (two references, no numbers), `Physics Settings.asset` (mass, gravity, ground rate, drags, cap, jump carry), `Player Control Settings.asset` (speeds, accelerations, look), `Push Presets.asset` (`[SerializeReference]` list keyed by `PushType`),
-`Resources.asset`.
+**Authored assets:** `Game Settings.asset` (three references, no numbers of its own), `Physics Settings.asset` (mass, gravity, ground rate, drags, cap, jump carry), `Player Control Settings.asset` (speeds, accelerations, look),
+`Score Settings.asset` (`MinScore` and `IdealScore` — the two ends of the grade bands, D-059), `Push Presets.asset` (`[SerializeReference]` list keyed by `PushType`), `Resources.asset`.
 
 **Who talks to what:** `Bootstrapper` — in the boot scene, `DontDestroyOnLoad`, the one `Update()` — loads the gameplay scene and builds the session when that scene reports ready, resolving `SpawnPoints` once there (D-052),
-ticks `PlayerInputMain` every frame with no state check, gates the session graph on `GameFlow.State`, drives the flow from the ESC press fact, and flushes the staged removal at teardown (D-053, G-044) →
-`Updater` → registered `IUpdatable` in registration order `Player → PlayerShell` — the shell forwards in order `Motor → ItemsHandler → ItemSpots`, so the pivots read the camera pose written this tick (D-058) — `→ BurnSystem`,
-and inside the burn system `FireSpreadSystem → BurnableObject + BurnableShell pairs` (D-013, D-048, D-055). `Player` composes `PlayerMotion(PlayerMovement, IPhysicsSettings, IControlSettings, IPushPresets)`, forwards `ReceivePush(preset, direction)` and `ReportContact(grounded, normal)`,
-exposes `Velocity`; `PlayerMotor` shells `Move(Velocity * dt)` and the contact normal from `OnControllerColliderHit`; `HydrantPush` shells a trigger → `ApplyForce(preset, PushDirection.forward)`. A source decides **whether** to fire, `PlayerMotion` what a fired push does (D-016). `BurnableShell` is the
-sink `FireSpreadSystem` streams into (`IHeatSink`), copies `Charredness` → `_Burn` and `FireLevel` → `_Fire` into the shared material, puts `_BurnOrigin` on the mesh face the strongest burning neighbour stands on, writes
-`_BurnExtent` once at the ignition, drives the fire and smoke particle chains (D-051), and reads the sign of `ApplyStream(amount, contact)` (D-046, D-055). The **one** `SmokePuffPool` and the `PlayerShell` arrive from
-`Resources.asset` through `ResourceSpawner`, injected into the session and its shells (D-048, G-040).
-`GameplayUiShell` reacts to `GameFlow.StateChanged` (window, restart button, open/close/hover/press tweens) and forwards button clicks to the flow's requests (D-054).
+ticks `PlayerInputMain` every frame with no state check, gates the session graph on `GameFlow.State`, drives the flow from the ESC press fact **and** from the ended-run fact, and flushes the staged removal at teardown (D-053, D-059, G-044) →
+`Updater` → registered `IUpdatable` in registration order `Player → PlayerShell` — the shell forwards in order `Motor → ItemsHandler → ItemSpots`, so the pivots read the camera pose written this tick (D-058) — `→ BurnSystem → RunOutcome`,
+and inside the burn system `FireSpreadSystem → BurnableObject + BurnableShell pairs` (D-013, D-048, D-055): the outcome reads the burnables the bodies **just ticked**, counts burning props, keeps one bool — the campaign started —
+and the run ends when the count falls back to 0; the score is the value of the props that did not burn out, the grade the band the score lands in (D-059). `Player` composes `PlayerMotion(PlayerMovement, IPhysicsSettings, IControlSettings,
+IPushPresets)`, forwards `ReceivePush(preset, direction)` and `ReportContact(grounded, normal)`, exposes `Velocity`; `PlayerMotor` shells `Move(Velocity * dt)` and the contact normal from `OnControllerColliderHit`; `HydrantPush` shells
+a trigger → `ApplyForce(preset, PushDirection.forward)`. A source decides **whether** to fire, `PlayerMotion` what a fired push does (D-016). `BurnableShell` is the sink `FireSpreadSystem` streams into (`IHeatSink`), copies
+`Charredness` → `_Burn` and `FireLevel` → `_Fire` into the shared material, puts `_BurnOrigin` on the mesh face the strongest burning neighbour stands on, writes `_BurnExtent` once at the ignition, drives the fire and smoke particle
+chains (D-051), and reads the sign of `ApplyStream(amount, contact)` (D-046, D-055). The **one** `SmokePuffPool` and the `PlayerShell` arrive from `Resources.asset` through `ResourceSpawner`, injected into the session and its shells
+(D-048, G-040). `GameplayUiShell` reacts to `GameFlow.StateChanged` (window, restart button, open/close/hover/press tweens) and forwards button clicks to the flow's requests (D-054).
 
 **Boot scene `Assets/_Core/Scenes/FnB_Boot.unity`:** the root `Bootstrapper`, with `Ui` (Canvas – Screen Space Overlay, CanvasScaler, GraphicRaycaster, `GameplayUiShell`) → `PaperPanel` (Image + CanvasGroup) → `TaskText`,
 `ButtonStart`, `ButtonRestart` (each with `UiButtonFeel`), and `EventSystem` (`InputSystemUIInputModule`, G-043) — all children of the persistent root, so the UI survives every reload (D-054). No camera, no light.
 It is build index 0, `FnB_Gameplay` index 1, the stale `SampleScene` entry is gone (G-003 closed).
 
 **Scene `Assets/_Core/Scenes/FnB_Gameplay.unity`:** `=== System` → `BenchMark` + Main Camera (CinemachineBrain); `=== World` → light + `GrayBox Level` (Ground, `Hydrant` with `HydrantPush` and `PushDirection` pitched −45°, `Slope`, `Reference Cube`), `++ Spawn Points` (`SpawnPoints` +
-`Player Spawn Point`); six root `Burnable` props carry `BurnableShell` with fire/smoke particle chains, and `BenchMark` sprays them. **The `PlayerMotor` clone is spawned at the prefab's own origin, not at the spawn point (B-004).**
+`Player Spawn Point`); two root `Burnable` props carry `BurnableShell` with fire/smoke particle chains, and `BenchMark` sprays them. Every prop's preset carries its `ScoreValue` (D-059), and the level is the whole score scale today:
+the sum over the props present is `IdealScore`. **The `PlayerMotor` clone is spawned at the prefab's own origin, not at the spawn point (B-004).**
 
 **Strays:** `Player.cs` at repo root (untracked copy of `Domain/Player.cs`) and `X Bot@Falling.fbx` in the code folder — housekeeping (TODO).
 
@@ -280,12 +284,11 @@ It is build index 0, `FnB_Gameplay` index 1, the stale `SampleScene` entry is go
 - **Why:** Every knob is something the project carries forever. A design that needs a paragraph to explain is the version that grows; the version that ships is the one the eyes accept with the fewest parts.
 
 ## D-043: Burnable state on one normalized axis; the visuals unbound from the domain numbers
-- **2026-11-24 · Accepted · self-feed and douse floor superseded by D-045, origin by D-046, lab by D-048; supersedes the domain half of D-040**
-- **Decision:** One axis — `IgnitionStrength` 0..1 + `CurrentDurability` (HP) — and **one heat door** `AffectIgnitionStrength(amount)`: the source integrates the amount, `dt` never enters the domain, `FireResistance` (0..1) applies inside, so a wardrobe is hard to ignite **and** hard to douse with
-  one number. Visuals are derived reads (`FireLevel`, `SmokeLevel`, `Charredness = 1 − HP/MaxDurability` — char has no scale, so an extinguished object stays black); the DTO is **5 numbers** (`IgnitionThreshold`, `FireResistance`, `MaxBurnDurability`, `MaxBurnIntensity`, `MaxFirePopulationRange`),
-  the last two reaching only the domain. Spread is a **cursor, not a sweep**: `n = ceil(count/4)` objects per frame, each fed `Σ influence × elapsed_of_that_object`, so the result is `n`-independent.
-- **Why:** Four accumulators needed seven authored numbers to keep them in step, and every one is a knob carried forever (D-042). Keeping `dt` out of the domain keeps its language as "a source gave me this much heat", which is what a rule can be tested on; particle rates, emission, shell height and
-  outline are the **shell's own** numbers — a domain number never sets a particle speed.
+- **2026-11-24 · Accepted · self-feed and douse floor superseded by D-045, origin by D-046, lab by D-048; supersedes the domain half of D-040; the spread clause rewritten by D-055**
+- **Decision:** One axis — `IgnitionStrength` 0..1 + `CurrentDurability` (HP) — and **one heat door** `AffectIgnitionStrength(amount)`: the source integrates the amount, `dt` never enters the domain, `FireResistance` (0..1) applies inside, so a
+  wardrobe is hard to ignite **and** hard to douse with one number. Visuals are derived reads (`FireLevel`, `SmokeLevel`, `Charredness = 1 − HP/MaxDurability`, so an extinguished body stays black); the DTO is **6 numbers** (`IgnitionThreshold`,
+  `FireResistance`, `MaxBurnDurability`, `MaxBurnIntensity`, `MaxFirePopulationRange`, `ScoreValue`), the last three never reaching the shell.
+- **Why:** Four accumulators needed seven authored numbers to keep them in step, and every one is a knob carried forever (D-042). Keeping `dt` out of the domain keeps its language as "a source gave me this much heat"; particle rates, emission and shell height stay the **shell's own** numbers.
 
 ## D-044: A hand-test script for the stand
 - **2026-11-24 · Superseded by D-048 · the shell's door and the sign rule untouched**
@@ -318,90 +321,80 @@ It is build index 0, `FnB_Gameplay` index 1, the stale `SampleScene` entry is go
 - **Why:** A dev rig inside the session is a rule the game carries for no game reason; the puff budget (32 alive) is a **scene** number, so N pools is N × the budget; a `FindObjectsByType` scan for a service the composition can hand in is the same shape STYLE.md bans for the tick (G-040).
 
 ## D-049: Doc budgets are a test, not a rule
-- **2026-11-25 · Accepted · the user's ask: make the docs stop growing · suite runs green**
-- **Decision:** Every doc has a line budget, a per-entry budget and a max line length, written once in docs/README.md and asserted by `DocBudgetTests` (the editor suite reads the docs as plain text). A red test is compacted **before** code, never by raising the number. Routing lives in one file and
-  every other doc points at it; `AGENTS.md` is a pure pointer to `CLAUDE.md`. Numbers, gate outputs, test counts, CLI transcripts, scene coordinates and probe values are banned from every doc — they belong to the commit body and to `TODO.md` status lines.
-- **Why:** A length rule on paper failed: the log grew ~250 lines a day for a week under "keep them short", because an append-only entry cannot be compressed, so writing more was the only legal move. Making entries editable (history lives in git) removes the reason for a long entry; a test that
-  reads
-  the files makes the budget impossible to skip, and the ban on run-output text removes the bulk a session produces every day.
+- **2026-11-25 · Accepted · the user's ask: make the docs stop growing**
+- **Decision:** Every doc has a line budget, a per-entry budget and a max line length, written once in docs/README.md and asserted by `DocBudgetTests` (the suite reads the docs as plain text). A red test is compacted **before** code, never by raising
+  the number. Routing lives in one file, every other doc points at it, and run-output text — numbers, gate outputs, test counts, CLI transcripts, coordinates, probe values — is banned from every doc: it belongs to the commit body.
+- **Why:** A length rule on paper failed: an append-only entry cannot be compressed, so writing more was the only legal move. Making entries editable (history lives in git) removes the reason for a long entry, and a test that reads the files makes the
+  budget impossible to skip.
 
 ## D-050: Tests are a regression net; the user's play is the task gate
-- **2026-11-25 · Accepted · the user's rule: the per-task test was an experiment and is retired · suite runs green**
-- **Decision:** A task is delivered to the user and **their play verdict is the task done** — the suite is not a per-task gate, it runs once at the end of a session. A rule gets exactly one test, and a test that restates the same rule from a second angle is deleted, not kept: the jump and motion
-  suites were cut to one test per rule, keeping the analytic launch, the press fact, the no-bounce gate, the analytic carry, contact
-  absorption by normal, the ground/air rates, the drag equilibrium, the cap, direction from the source, frame-rate independence, the no-allocation budget, the degenerate-data case.
-- **Why:** Almost half the code was test code, and the deleted tests asserted rules that had not moved for days — the cost was maintaining them, not running them: the suite takes a fraction of a second. Play is the gate that judges feel, which no test can, so a suite that blocks delivery spends the
-  time it was written to save. One rule per test is the shape that stays small enough to keep.
+- **2026-11-25 · Accepted · the user's rule: the per-task test was an experiment and is retired**
+- **Decision:** A task is delivered to the user and **their play verdict is the task done** — the suite is not a per-task gate, it runs once at the end of a session. A rule gets exactly one test, and a test that restates the same rule from a second
+  angle is deleted, not kept.
+- **Why:** Almost half the code was test code, and the deleted tests asserted rules that had not moved for days — the cost was maintaining them, not running them. Play is the gate that judges feel, which no test can, so a suite that blocks delivery
+  spends the time it was written to save.
 
 ## D-051: The burnable look runs on the ignition, not on heat
 - **2026-11-25 · Accepted · the user's play verdict · D-045 and D-046 confirmed, the fire axis and the particle rule added**
-- **Decision:** Every frame the shell copies `Charredness` → `_Burn` and `FireLevel` → `_Fire`. `_BurnOrigin` and `_BurnExtent` — the farthest mesh corner from the origin, so `Burn` 1 covers the mesh at any object size, and the mesh lives in the shell, not in the shader — travel **once**, on the
-  first frame `FireLevel` is above 0, from the last fire contact. Fire particles and the shader fire run on `FireLevel`, the band above the threshold; smoke runs on the full `IgnitionStrength` axis and drops to 0 when the body
-  burns out. The particle roots sit at the burn point, scale from `_particleMinScale` to `_particleMaxScale` and move to the mesh centre on the `Charredness` axis, whose 0 is the ignition; every transform under a root is
-  written, so a nested sub-emitter follows its parent, and a chain authored with a disabled root is switched on.
-- **Why:** Flame, fire particles and the char front must all begin the moment the body ignites, not the moment it gets warm, and smoke is the warm-up: the fire axis is the band above the threshold, so one read gives the
-  remap. A doused object keeps its char and its place — the douse stops the burn, it does not undo it, so nothing moves back. A nested sub-emitter is authored as a child, so writing the whole chain is what keeps it attached.
+- **Decision:** Every frame the shell copies `Charredness` → `_Burn` and `FireLevel` → `_Fire`. `_BurnOrigin` and `_BurnExtent` (the farthest mesh corner, so `Burn` 1 covers the mesh at any size — the mesh lives in the shell, not the shader)
+  travel **once**, on the first frame `FireLevel` is above 0, from the last fire contact. Fire particles and the shader fire run on `FireLevel`, the band above the threshold; smoke runs on the full `IgnitionStrength` axis and drops to 0 when the
+  body burns out. The roots sit at the burn point, move to the mesh centre on `Charredness`, every transform under a root is written, and a chain authored with a disabled root is switched on.
+- **Why:** Flame, fire particles and the char front must all begin the moment the body ignites, not the moment it gets warm, and smoke is the warm-up. A doused object keeps its char and its place — the douse stops the burn, it does not undo it.
 
 ## D-052: The composition root launches the game from a boot scene that survives the load
 - **2026-11-26 · Accepted**
 - **Decision:** `Bootstrapper` lives in an empty boot scene and is `DontDestroyOnLoad`; it requests the gameplay scene load itself and builds the session on `sceneLoaded`, resolving `SpawnPoints` there once. The gameplay scene
   name is authored on the shell, and the load door is one method, so a restart is dispose + load again.
-- **Why:** A persistent object cannot reference objects of the scene a single-mode load destroys, so a serialized spawn-point reference is null exactly when the session needs it: assets survive the load, scene objects do not.
-  Resolving the world once at the load keeps the shell thin and gives Phase 2 a restart with no added state. The boot scene fires `sceneLoaded` for itself, so the handler needs a requested-flag check — an unrequested load
-  must not build a session.
+- **Why:** A persistent object cannot reference objects of the scene a single-mode load destroys, so a serialized spawn-point reference is null exactly when the session needs it: assets survive the load, scene objects do not. Resolving the world
+  once at the load keeps the shell thin, and the boot scene fires `sceneLoaded` for itself, so an unrequested load must not build a session.
 
 ## D-053: The pause gate is the composition root, and the input tick moves to it
 - **2026-11-26 · Accepted · the user's call: the input tick moves to the composition root**
-- **Decision:** `GameFlow` (UseCases) holds three states — Briefing, Playing, Paused — and the four requests that move between them; a request that does not match the state is a no-op, and restart returns to Briefing.
-  `Bootstrapper` ticks the input **every frame, with no state check**, so the ESC press fact stays fresh while the world is frozen, and gates the session graph on the state. The input is never registered: the root
-  ticks it ahead of the global list, so the order stays input → player → motor → burn. Restart is the same load door as launch: dispose, **flush the staged removal**, load — and the new load lands on Briefing, so no
-  restart state is kept (G-044).
-- **Why:** A pause must freeze the whole graph, and exactly one object owns that graph, so the gate is a state check on the root, not a second loop. A session that paused itself would have to know the UI; the flow needs
-  no scene, no timer, no flags, no counters (D-042), and it is plain C# — the rules are testable the day the user approves the feel.
+- **Decision:** `GameFlow` (UseCases) holds three states — Briefing, Playing, Paused — and the requests that move between them; a request that does not match the state is a no-op, and restart returns to Briefing. `Bootstrapper` ticks the input
+  **every frame, with no state check**, so the ESC press fact stays fresh while the world is frozen, and gates the session graph on the state. Restart is the same load door as launch: dispose, **flush the staged removal**, load (G-044).
+- **Why:** A pause must freeze the whole graph, and exactly one object owns that graph, so the gate is a state check on the root, not a second loop. A session that paused itself would have to know the UI; the flow needs no scene, no timer, no
+  flags, no counters (D-042), and it is plain C# — the rules are testable the day the user approves the feel.
 
 ## D-054: The launch UI lives under the persistent composition root
 - **2026-11-26 · Accepted**
 - **Decision:** The canvas, the paper panel, the buttons and the EventSystem are children of `Bootstrapper`, so they survive every reload with it, and the shell's references all live inside that subtree. The window
   shows in Briefing and Paused only; the buttons forward requests to the flow and the shell tweens what the state decided.
-- **Why:** A single-mode load destroys the boot scene's roots, so a UI that is a root dies with the scene it is supposed to restart. Under the root that survives, the UI and its EventSystem persist with no second
-  DontDestroyOnLoad call and no scene lookup.
+- **Why:** A single-mode load destroys the boot scene's roots, so a UI that is a root dies with the scene it is supposed to restart. Under the root that survives, the UI and its EventSystem persist with no second DontDestroyOnLoad call.
+
 ## D-055: The spread streams heat through the shell's door and names the strongest neighbour
 - **2026-11-27 · Accepted · extends D-046; the spread clause of D-043 rewritten**
-- **Decision:** Spread heat goes out through `IHeatSink.ApplyStream(amount, contactPoint)`, the **same door the
-  spray uses**, and a visit names the **strongest** in-range neighbour — who heats me is a fire fact, so the
-  char front goes on the mesh face turned to him. Every contact is clamped to the shell's mesh box, and that
-  surface point is the origin and the splash spawn together: no puff floats off the prop. `IBurnable` gains
-  `MaxFirePopulationRange`, the pair test the adjacency table is built with. Order: spread → body → shell.
-- **Why:** A list of affectors in `IBurnable` is domain data the domain never reads (D-047), and a shell that
-  picks the strongest neighbour is a shell with rules (D-012); mapping a direction to a point is geometry, D-046.
+- **Decision:** Spread heat goes out through `IHeatSink.ApplyStream(amount, contactPoint)`, the **same door the spray uses**, and a visit names the **strongest** in-range neighbour — who heats me is a fire fact, so the char front goes on the mesh
+  face turned to him. Every contact is clamped to the shell's mesh box, and that surface point is the origin and the splash spawn together: no puff floats off the prop. `IBurnable` gains `MaxFirePopulationRange`, the pair test the adjacency table
+  is built with. Order: spread → body → shell.
+- **Why:** A list of affectors in `IBurnable` is domain data the domain never reads (D-047), and a shell that picks the strongest neighbour is a shell with rules (D-012); mapping a direction to a point is geometry, D-046.
 
 ## D-056: The flame lives only on unburnt surface
 - **2026-11-27 · Accepted · extends D-041 · the look verdict is the user's play check**
-- **Decision:** The char paint covers the flame: the surface `fireMask` and the shell's tongue are both cut by
-  `1 - burnt`, so fire shows only where the front has not eaten, a fully burnt prop carries fire at the front
-  line only, and no flame ever draws over black. Particle chains are not masked — they are the shell's
-  business, scaled on `Charredness` — the next lever if the eye still tangles.
-- **Why:** Flame over char tangles the eye: the front line already tells where the fire eats, so a flame drawn
-  on dead paint adds a fact the fire does not have. One multiply per pass, no new uniforms, one variant.
+- **Decision:** The char paint covers the flame: the surface `fireMask` and the shell's tongue are both cut by `1 - burnt`, so fire shows only where the front has not eaten, a fully burnt prop carries fire at the front line only, and no flame ever
+  draws over black. Particle chains are not masked — they are the shell's business, scaled on `Charredness` — the next lever if the eye still tangles.
+- **Why:** Flame over char tangles the eye: the front line already tells where the fire eats, so a flame drawn on dead paint adds a fact the fire does not have. One multiply per pass, no new uniforms, one variant.
 
 ## D-057: Smoke peaks at mid heat, and the two chains own their ramps
 - **2026-11-27 · Accepted · extends D-051 · the look verdict is the user's play check**
-- **Decision:** The smoke chain keeps its travel on `Charredness`, and its scale ramp moves to the heat axis:
-  `_smokeMinScale` at heat 0, `_smokeMaxScale` at heat 0.5, midpoint at heat 1. The fire chain stays as
-  accepted — its scale ramps with `Charredness`, its emission with `FireLevel`. Each chain owns its min and
-  max as its own Vector3s, so fire and smoke are authored apart, axis by axis.
-- **Why:** The thickest plume is a mid-hot body eating; a monotonic ramp makes a burnt-out prop exhale the
-  biggest column, and the eye reads the fire as dying. Fire motion and the fire ramp are the user's keep,
-  and one shared scalar cannot author a plume that differs from the flame.
+- **Decision:** The smoke chain keeps its travel on `Charredness`, and its scale ramp moves to the heat axis: `_smokeMinScale` at heat 0, `_smokeMaxScale` at heat 0.5, midpoint at heat 1. The fire chain stays as accepted — its scale ramps with
+  `Charredness`, its emission with `FireLevel`. Each chain owns its min and max as its own Vector3s, so fire and smoke are authored apart, axis by axis.
+- **Why:** The thickest plume is a mid-hot body eating; a monotonic ramp makes a burnt-out prop exhale the biggest column, and the eye reads the fire as dying. Fire motion and the fire ramp are the user's keep, and one shared scalar cannot author
+  a plume that differs from the flame.
 
 ## D-058: Spot pivots follow the camera by two weights, position rides authored extremes
 - **2026-11-27 · Accepted · extends D-012, D-013 · the feel verdict is the user's play check**
-- **Decision:** One pivot per hand, authored as the parent of the hand spot and the item spot under the bone.
-  Position blends the authored spot on the body toward the camera anchor: camera position plus one authored
-  constant distance, the direction from the authored spot shifted by two extreme deltas lerped on camera pitch
-  — no offset orbit, the pivot rides a fixed-distance sphere so the IK reach never stretches. 0 is bone-owned
-  with noise only, 1 is the hard camera lock; rotation blends the root's yaw toward the camera rotation.
-- **Why:** A rigid camera-frame offset orbits: looking up threw the hands out of IK reach, looking down rose
-  them above the camera. The bone's limb animation once drove the hands under the floor, so the anchor uses
-  bone translation and root yaw only. Pivot children keep item parenting and IK untouched.
+- **Decision:** One pivot per hand, authored as the parent of the hand spot and the item spot under the bone. Position blends the authored spot on the body toward the camera anchor: camera position plus one authored constant distance, the direction
+  from the authored spot shifted by two extreme deltas lerped on camera pitch — no offset orbit, the pivot rides a fixed-distance sphere so the IK reach never stretches. 0 is bone-owned with noise only, 1 is the hard camera lock; rotation blends
+  the root's yaw toward the camera rotation.
+- **Why:** A rigid camera-frame offset orbits: looking up threw the hands out of IK reach, looking down rose them above the camera. The bone's limb animation once drove the hands under the floor, so the anchor uses bone translation and root yaw only.
+  Pivot children keep item parenting and IK untouched.
+
+## D-059: Scoring enters scope — the score is what did not burn, the run ends when no fire is left
+- **2026-11-27 · Accepted · the user's call: the score falls only, one value per prop · D-008 deferred scoring, and its
+  "the house is out and the player walks out" win is retired by this entry**
+- **Decision:** Score = Σ `ScoreValue` over the props with `!IsBurnedOut`, so the score starts at maximum and only falls: a burnt prop is points the player did not get. The run ends on one fact — no `IBurnable` is burning, **after** at least one has
+  burned; before the first ignition there is nothing to score. Grades: `F` below `MinScore`, `S` at or above `IdealScore`, and `C`/`B`/`A` as three equal bands linearly between them. Victory and defeat share one window, built in Phase 2 — today the
+  rule, the flow state and the drive from the fact, no UI.
+- **Why:** A sum over surviving props needs no accumulator, no timer and nothing to keep in step, and a burnt prop is exactly the loss the eye already saw. "No fire left on the map" is an aggregate no Unity event reports, so a scan over the list is
+  the honest mechanism. The band denominator is authored (`IdealScore − MinScore`), never a live value, so the degenerate case is zero, not NaN (G-023).
 
