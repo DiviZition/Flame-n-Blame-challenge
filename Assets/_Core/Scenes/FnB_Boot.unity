@@ -704,6 +704,91 @@ MonoBehaviour:
   _taskText: Put the house out and walk out. ESC pauses, Restart starts again.
   _openDuration: 0.22
   _openOffset: 34
+--- !u!1001 &1337520292
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4907758993234082047, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.2049512
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907758993234082047, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.099000886
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907758993234082047, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.18143524
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032359294731837440, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9911847
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032359294731837440, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.10876153
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032359294731837440, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.032120243
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032359294731837440, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.068498224
+      objectReference: {fileID: 0}
+    - target: {fileID: 7497901556951384491, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_Name
+      value: Player Old Man
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.746576
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.000000013179346
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.575449
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7754673256315478012, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
 --- !u!1 &1663680596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1152,3 +1237,4 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1023919930}
+  - {fileID: 1337520292}
