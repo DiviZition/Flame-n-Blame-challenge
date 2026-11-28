@@ -12,7 +12,7 @@ namespace Flame_n_Blame_Challenge.UseCases
 
         /// The grade the run ended with, kept for the result window. It is written by the one legal request
         /// (`RequestResult`), so there is no place it can be set from a stale state (D-059).
-        public RunGrade Grade { get; private set; }
+        public ScoreGrade Grade { get; private set; }
 
         public event Action<GameFlowState> StateChanged;
         public event Action RestartRequested;
@@ -44,7 +44,7 @@ namespace Flame_n_Blame_Challenge.UseCases
 
         /// The run ended: the only legal source is Playing, and the grade comes from the session's fact, not from
         /// here. A request from any other state is a no-op, like every other one (D-053, D-059).
-        public void RequestResult(RunGrade grade)
+        public void RequestRunResult(ScoreGrade grade)
         {
             if (State != GameFlowState.Playing)
                 return;
