@@ -7,7 +7,7 @@ namespace Flame_n_Blame_Challenge.Domain
     /// The state of a burnable object (D-008 pillar 1: object state, never a fluid sim). **One** normalized
     /// axis: `IgnitionStrength` is the heat the body is at (0..1), `CurrentDurability` is what the fire has
     /// not eaten yet. Fire, smoke, char and reach are all read off those two, so the visuals never own a
-    /// scale of their own and the DTO stays 5 numbers (D-043).
+    /// scale of their own, and the DTO is 6 numbers (D-043; `ScoreValue` joins it with D-059).
     public interface IBurnable
     {
         public float IgnitionStrength { get; } // Normalized heat the body is at, 0..1
@@ -26,8 +26,12 @@ namespace Flame_n_Blame_Challenge.Domain
         public float GetFireInfluenceAtDistance(float distance);
 
         /// How far this body's fire reaches, in metres: the reach is the pair test the adjacency table is
-        /// built with (D-052), so the spread system reads it, and it is one of the five DTO numbers.
+        /// built with (D-052), so the spread system reads it, and it is one of the six DTO numbers.
         public float MaxFirePopulationRange { get; }
+
+        /// Points this prop is worth if it does not burn out (D-059). Authored, not state: the run's score is
+        /// the sum over the props that survive, so the read is of the preset, the same shape as the reach.
+        public float ScoreValue { get; }
 
         /// The only door heat goes through, in both directions. `amount` is what a source has integrated over
         /// its own time (the source owns its cadence, the domain never sees a `dt`); `FireResistance` is how
@@ -44,6 +48,10 @@ namespace Flame_n_Blame_Challenge.Domain
         /// The reach is authored, so it is a read of the preset, not state: the spread system builds its
         /// adjacency with it, and never asks for the live position.
         public float MaxFirePopulationRange => _preset.MaxFirePopulationRange;
+
+        /// The prop's value, authored, so a read of the preset as the reach is: `RunOutcome` sums it over the
+        /// props that did not burn out (D-059). Nothing in the burn rule reads it, so it never touches the axis.
+        public float ScoreValue => _preset.ScoreValue;
 
         public float IgnitionStrength { get; private set; } // Normalized heat the body is at, 0..1
         public float CurrentDurability { get; private set; } // HP the fire has not eaten
@@ -146,9 +154,10 @@ namespace Flame_n_Blame_Challenge.Domain
         }
     }
 
-    /// The authored numbers of one burnable, copied out of the Inspector into the constructor (D-012). Five
-    /// numbers: the axis floor, the body's response, and the three that set the fire's size, reach and length
-    /// (D-043). Every number states its unit and what it decides (D-035).
+    /// The authored numbers of one burnable, copied out of the Inspector into the constructor (D-012). Six
+    /// numbers: the axis floor, the body's response, the three that set the fire's size, reach and length
+    /// (D-043), and the points the prop is worth to the run's score (D-059). Every number states its unit and
+    /// what it decides (D-035).
     [Serializable]
     public class BurnablePreset : IBurnablePreset
     {
@@ -179,11 +188,17 @@ namespace Flame_n_Blame_Challenge.Domain
             + "inside it gain heat, quadratic falloff."), SerializeField]
         private float _maxFirePopulationRange = 3f;
 
+        [Tooltip("Points this prop is worth if it does not burn out. The run's score is the sum over the props "
+            + "that survive, so a burnt prop is points the player did not get (D-059): author the big, durable "
+            + "props above the small ones, and the total over the level is the ideal score."), SerializeField]
+        private float _scoreValue = 500f;
+
         public float IgnitionThreshold => _ignitionThreshold;
         public float FireResistance => _fireResistance;
         public float MaxBurnDurability => _maxBurnDurability;
         public float MaxBurnIntensity => _maxBurnIntensity;
         public float MaxFirePopulationRange => _maxFirePopulationRange;
+        public float ScoreValue => _scoreValue;
     }
 
     public interface IBurnablePreset
@@ -193,5 +208,6 @@ namespace Flame_n_Blame_Challenge.Domain
         public float MaxBurnDurability { get; } // HP the fire eats; the burn length
         public float MaxBurnIntensity { get; } // Heat the body gives out at full fire
         public float MaxFirePopulationRange { get; } // Reach of the fire at full fire, in metres
+        public float ScoreValue { get; } // Points this prop is worth if it does not burn out
     }
 }

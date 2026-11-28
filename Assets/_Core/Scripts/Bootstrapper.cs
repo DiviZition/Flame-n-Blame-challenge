@@ -9,7 +9,8 @@ namespace Flame_n_Blame_Challenge
     /// Composition root: the only scene object that knows concrete types exist. No game logic, and
     /// the only Update() in the scene (D-012, D-013). It lives in the boot scene and survives the load
     /// of the gameplay scene, so the session is built after the world is there (D-052).
-    /// It is also the pause gate: the tick runs only while the flow says Playing (D-053).
+    /// It is also the pause gate: the tick runs only while the flow says Playing (D-053), and it drives the flow
+    /// from the two facts the session reports — the ESC press and the end of the run (D-059).
     public class Bootstrapper : MonoBehaviour
     {
         [Tooltip("Gameplay scene loaded on launch. The session is built when it reports ready."), SerializeField]
@@ -110,8 +111,14 @@ namespace Flame_n_Blame_Challenge
 
             if (_flow.State == GameFlowState.Playing)
                 _gameUpdater.UpdateLogic(Time.time, Time.deltaTime);
+
+            DriveFlowFromOutcome();
         }
 
+        /// ESC is one press fact, and each state answers it with one request (D-053). In Paused the press is the
+        /// **exit** request, not resume: WebGL cannot quit the application (D-007), so leaving the menu means back
+        /// to Briefing, and the door is the flow's existing load door. Resume stays a button click on the shell —
+        /// the root keeps one state check per fact and no rule.
         private void DriveFlowFromPause()
         {
             if (_inputs.PausePressed == false)
@@ -120,7 +127,22 @@ namespace Flame_n_Blame_Challenge
             if (_flow.State == GameFlowState.Playing)
                 _flow.RequestPause();
             else if (_flow.State == GameFlowState.Paused)
-                _flow.RequestResume();
+                _flow.RequestRestart();
+        }
+
+        /// The run-outcome drive, in the same shape as the pause drive: one state check, one fact read from the
+        /// session, one request (D-053, D-059). It runs **after** the gated tick, so the outcome has already read
+        /// the state the burn bodies ticked this frame. The root holds no rule: the score, the grade and the end
+        /// of the run all live in the session and the Domain.
+        private void DriveFlowFromOutcome()
+        {
+            if (_flow.State != GameFlowState.Playing)
+                return;
+
+            if (_session == null || _session.State.Ended == false)
+                return;
+
+            _flow.RequestRunResult(_session.State.Grade);
         }
 
         private void OnFlowState(GameFlowState state)

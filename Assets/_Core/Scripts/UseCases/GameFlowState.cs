@@ -1,10 +1,11 @@
 namespace Flame_n_Blame_Challenge.UseCases
 {
-    /// The three states the launch flow has: the briefing window, live play, the ESC pause.
+    /// The states the launch flow has: the briefing window, live play, the ESC pause, and the run's result (D-059).
     public enum GameFlowState
     {
         Briefing,
         Playing,
-        Paused
+        Paused,
+        Result
     }
 }

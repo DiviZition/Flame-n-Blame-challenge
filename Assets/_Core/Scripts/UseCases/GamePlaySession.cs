@@ -16,6 +16,10 @@ namespace Flame_n_Blame_Challenge.UseCases
 
         private Updater _ownUpdater;
         private bool _gameStarted;
+        public RunState State { get; private set; }
+
+        /// The end-of-run fact, surfaced for the composition root to drive the flow from (D-053, D-059). The root
+        /// holds no rule: it reads the fact, it does not compute the score.
 
         public GamePlaySession(Updater updater, IPlayerInput inputs, IGameSettings gameSettings,
             IPushPresets pushPresets, IResourceSpawner resourceSpawner)
@@ -45,6 +49,11 @@ namespace Flame_n_Blame_Challenge.UseCases
             var burnSystem = new BurnSystem(_resourceSpawner);
             _ownUpdater.RegisterUpdatable(burnSystem);
 
+            // Registration order IS the execution order (D-013): the outcome reads the burnables the bodies **just
+            // ticked**, so it comes after `BurnSystem`. It is the fact the flow is driven from (D-059).
+            State = new RunState(burnSystem.Burnables, _gameSettings.Score);
+            _ownUpdater.RegisterUpdatable(State);
+
             _globalUpdater.RegisterUpdatable(_ownUpdater);
         }
 
@@ -56,47 +65,5 @@ namespace Flame_n_Blame_Challenge.UseCases
             _globalUpdater.RemoveUpdatable(_ownUpdater);
             _ownUpdater.Clear();
         }
-    }
-
-    // TODO: better resource control over the shells and particles.
-    public class BurnSystem : IUpdatable
-    {
-        private SmokePuffPool _puffPool;
-        private Updater _updater;
-
-        public BurnSystem(IResourceSpawner resourceSpawner)
-        {
-            var fireSpread = new FireSpreadSystem();
-            _updater = new Updater();
-            _puffPool = resourceSpawner.SpawnPuffPool();
-
-            if (_puffPool != null)
-                _puffPool.Construct();
-
-            var burnShells = UnityEngine.Object.FindObjectsByType<BurnableShell>();
-            var burnables = new BurnableObject[burnShells.Length];
-
-            for (int i = 0; i < burnShells.Length; i++)
-            {
-                burnables[i] = new BurnableObject(burnShells[i].Preset, burnShells[i].transform.position);
-                burnShells[i].Construct(burnables[i], _puffPool);
-
-                fireSpread.Add(burnables[i], burnShells[i]);
-            }
-
-            // Registration order IS the execution-order contract (D-013), inside the burn system too: the
-            // spread writes heat through the shell's stream door, the body ticks the burn, the shell copies
-            // what the body decided this tick. Spread last, as it was, meant the shell copied a frame-old
-            // body.
-            _updater.RegisterUpdatable(fireSpread);
-
-            for (int i = 0; i < burnables.Length; i++)
-            {
-                _updater.RegisterUpdatable(burnables[i]);
-                _updater.RegisterUpdatable(burnShells[i]);
-            }
-        }
-
-        public void UpdateLogic(float time, float deltaTime) => _updater.UpdateLogic(time, deltaTime);
     }
 }
