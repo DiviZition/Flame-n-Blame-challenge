@@ -22,7 +22,7 @@ change an ID; a superseded rule is named in the title, its Rule compressed, neve
 - **Rule:** Never create the `.claude/skills` junction. Read `Assets/Feel/Skills/<id>/SKILL.md` **before** Feel work — guessing component names is the failure mode.
 
 ## G-005: Non-standard Unity install location (Avoided)
-- **Rule:** Batch-mode needs the full editor path `X:/Programs/Unity/Editors/6000.6.5f1/Editor/Unity.exe`; the CLI is a **different** binary, at `%LOCALAPPDATA%\Unity\bin`.
+- **Rule:** Batch-mode needs the full editor path `C:/My Workflow/Programs/Unity Hub/Editor/<version>/Editor/Unity.exe`; the CLI is a **different** binary, at `%LOCALAPPDATA%\Unity\bin`.
 
 ## G-006: Store-asset folders get overwritten by updates (Avoided)
 - **Rule:** Our code lives in `Assets/_Core` only; a vendor file that must change is copied into `_Core` and the copy edited.

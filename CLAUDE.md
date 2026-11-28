@@ -31,7 +31,7 @@ rewrite.
 
 ## Project
 
-Unity 6 (6000.6.5f1), URP, 3D firefighter mini-game: FPS feet, one item in hand, a burning house whose
+Unity 6 (6000.6.7f1), URP, 3D firefighter mini-game: FPS feet, one item in hand, a burning house whose
 fire spreads itself, an extinguisher that kills fire **and** shoves physics, a rotatable hydrant that
 launches you when you block its water. Chaos that reads at a glance.
 
@@ -70,9 +70,9 @@ unity test / unity build / unity run / unity recompile / unity watch
 - **Vectors are JSON arrays**: `--position "[x,y,z]"`, `--scale "[x,y,z]"`. Scene objects are addressed
   by `--hierarchy-path "/Root/Child"`; `gameobject find` has no `--path` (G-014).
 - `autoRefresh` is **disabled** in the editor, so the recompile gate is your habit, not the editor's.
-- Batch-mode `Unity.exe` (`X:/Programs/Unity/Editors/6000.6.5f1/Editor/Unity.exe`) is the **fallback**
-  when no editor is connected — it pays a cold start every call (G-005), and `-quit` is incompatible
-  with `-runTests`.
+- Batch-mode `Unity.exe` is the **fallback** when no editor is connected; the path is
+  `C:/My Workflow/Programs/Unity Hub/Editor/<version>/Editor/Unity.exe` (G-005) — it pays a cold start
+  every call, and `-quit` is incompatible with `-runTests`.
 - Git: branch `main`, remote `origin` → `git@github.com:DiviZition/Flame-n-Blame-challenge.git`.
 
 **No WebGL build command exists yet** (no WebGL module/build profile, B-001): until then a "web check"
