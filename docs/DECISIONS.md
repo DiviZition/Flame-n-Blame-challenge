@@ -42,8 +42,9 @@ chains (D-051), and reads the sign of `ApplyStream(amount, contact)` (D-046, D-0
 It is build index 0, `FnB_Gameplay` index 1, the stale `SampleScene` entry is gone (G-003 closed).
 
 **Scene `Assets/_Core/Scenes/FnB_Gameplay.unity`:** `=== System` → `BenchMark` + Main Camera (CinemachineBrain); `=== World` → light + `GrayBox Level` (Ground, `Hydrant` with `HydrantPush` and `PushDirection` pitched −45°, `Slope`, `Reference Cube`), `++ Spawn Points` (`SpawnPoints` +
-`Player Spawn Point`); two root `Burnable` props carry `BurnableShell` with fire/smoke particle chains, and `BenchMark` sprays them. Every prop's preset carries its `ScoreValue` (D-059), and the level is the whole score scale today:
-the sum over the props present is `IdealScore`. **The `PlayerMotor` clone is spawned at the prefab's own origin, not at the spawn point (B-004).**
+`Player Spawn Point`); the scene content is **test content**: one root `Burnable` prop carries `BurnableShell` with its fire and smoke chains and `BenchMark` sprays it, and the `Player` in the scene is the authoring
+dummy — the player that plays is the spawned clone, **at the prefab's own origin, not at the spawn point (B-004)**. Every prop's preset carries its `ScoreValue` (D-059); `MinScore` and `IdealScore` are authored for the
+house the level will be, not fitted to the test prop.
 
 **Strays:** `Player.cs` at repo root (untracked copy of `Domain/Player.cs`) and `X Bot@Falling.fbx` in the code folder — housekeeping (TODO).
 
