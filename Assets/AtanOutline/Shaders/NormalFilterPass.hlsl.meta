@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 1ace6e07969f491bbc6402651cd4b327
+timeCreated: 1770641731
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/NormalFilterPass.hlsl
+  uploadId: 862504

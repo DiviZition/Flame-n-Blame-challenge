@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7df5f054a230a964b931c4be8f2ce426
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Demo/Materials/TransparentTest.mat
+  uploadId: 862504

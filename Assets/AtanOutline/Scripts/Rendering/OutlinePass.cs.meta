@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8420445fc7d36ee499b65569a7959cab
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Scripts/Rendering/OutlinePass.cs
+  uploadId: 862504

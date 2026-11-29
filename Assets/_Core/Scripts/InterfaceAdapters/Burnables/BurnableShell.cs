@@ -93,6 +93,12 @@ namespace Flame_n_Blame_Challenge.Adapters
         private Vector3 _burnPointLocal;   // the last fire contact; the centre until one arrives
         private bool _originLocked;        // set at the ignition, the first moment the body burns (D-045)
 
+        private void OnValidate()
+        {
+            if (_surfaces.Length <= 0)
+                _surfaces = this.GetComponentsInChildren<MeshRenderer>(false);
+        }
+
         private void Awake()
         {
             Bounds union = default;

@@ -7,7 +7,7 @@ namespace Flame_n_Blame_Challenge.Adapters
     public class ExtinguisherItem : ItemBase, IUsable
     {
         [field: SerializeField] public float UseCoolDown { get; private set; } = 0.2f;
-        [SerializeField, Range(-1f, 1f)] private float _extinguishPower;
+        [SerializeField, Range(-1f, 1f)] private float _extinguishAffect;
         [SerializeField] private float _maxResource;
         [SerializeField] private int _maxTargetsPerTime;
 
@@ -38,7 +38,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             if (CurrentResource <= 0)
                 return;
 
-            CurrentResource -= Mathf.Abs(_extinguishPower);
+            CurrentResource -= Mathf.Abs(_extinguishAffect);
 
             ExtinguishBurnables();
             _SprayParticle.Play();
@@ -68,7 +68,7 @@ namespace Flame_n_Blame_Challenge.Adapters
                 if(_burnablesHit[i].TryGetComponent(out BurnableShell burnableShell))
                 {
                     Debug.Log($"Extinguishing: {burnableShell}");
-                    burnableShell.ApplyStream(_extinguishPower, Transform.position);
+                    burnableShell.ApplyStream(_extinguishAffect, Transform.position);
                 }
             }
         }

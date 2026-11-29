@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: e8235a56f644f85418d671be7c032241
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/OutlineShader.shader
+  uploadId: 862504

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 136682e7be8913a48b390c164aa59356
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/Properties.hlsl
+  uploadId: 862504

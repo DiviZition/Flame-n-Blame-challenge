@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 394f10ea632fdef44b21abffe022717a
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/OutlinePass.hlsl
+  uploadId: 862504

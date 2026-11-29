@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2f3de0d6f58f44541914de5969f21f4d
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/SimplexNoise3D.hlsl
+  uploadId: 862504

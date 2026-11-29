@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9c0fd8684da27564c97deef9fb4cc02f
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/EdgeDetection.hlsl
+  uploadId: 862504

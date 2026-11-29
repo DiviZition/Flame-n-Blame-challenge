@@ -16,10 +16,40 @@ MonoBehaviour:
   - rid: 2399684603334099059
   - rid: 2399684603334099063
   - rid: 2399684603334099060
-  - rid: 2399684603334099062
+  - rid: 371195794956484725
   references:
     version: 2
     RefIds:
+    - rid: 371195794956484725
+      type: {class: SustainedPresetData, ns: Flame_n_Blame_Challenge.Domain, asm: FlameNBlame}
+      data:
+        _type: 2
+        _force: 3000
+        _curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 2.0535576
+            outSlope: 2.0535576
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.07476073
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0.004883663
+            outSlope: 0.004883663
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33047956
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        _duration: 0.4
     - rid: 2399684603334099059
       type: {class: SustainedPresetData, ns: Flame_n_Blame_Challenge.Domain, asm: FlameNBlame}
       data:
@@ -80,11 +110,6 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         _duration: 0.3
-    - rid: 2399684603334099062
-      type: {class: ImpulsePresetData, ns: Flame_n_Blame_Challenge.Domain, asm: FlameNBlame}
-      data:
-        _type: 3
-        _force: 300
     - rid: 2399684603334099063
       type: {class: ImpulsePresetData, ns: Flame_n_Blame_Challenge.Domain, asm: FlameNBlame}
       data:

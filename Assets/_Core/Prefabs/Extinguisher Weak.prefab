@@ -4699,7 +4699,7 @@ Transform:
   m_GameObject: {fileID: 1863957257000800989}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.532456, y: 1.1364281, z: 0.8217899}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4776,7 +4776,7 @@ MonoBehaviour:
   _collider: {fileID: 7405104645118827727}
   _rigidbody: {fileID: 8738625535693093067}
   <UseCoolDown>k__BackingField: 0.2
-  _extinguishPower: -0.2
+  _extinguishAffect: -0.2
   _maxResource: 10
   _maxTargetsPerTime: 4
   _pushPresets: {fileID: 11400000, guid: eb86ba75167465f4e8fb5db6e047bf26, type: 2}

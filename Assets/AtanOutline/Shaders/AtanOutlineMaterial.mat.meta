@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b54a78f5f42da784a843d8d632b1a621
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 321755
+  packageName: Atan Outline URP
+  packageVersion: 1.1
+  assetPath: Assets/AtanOutline/Shaders/AtanOutlineMaterial.mat
+  uploadId: 862504
