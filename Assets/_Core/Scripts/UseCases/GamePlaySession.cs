@@ -13,6 +13,7 @@ namespace Flame_n_Blame_Challenge.UseCases
         private readonly IResourceSpawner _resourceSpawner;
         private readonly IPlayerInput _inputs;
         private readonly Updater _globalUpdater;
+        private readonly EffectsRig _effects;
 
         private Updater _ownUpdater;
         private bool _gameStarted;
@@ -22,13 +23,14 @@ namespace Flame_n_Blame_Challenge.UseCases
         /// holds no rule: it reads the fact, it does not compute the score.
 
         public GamePlaySession(Updater updater, IPlayerInput inputs, IGameSettings gameSettings,
-            IPushPresets pushPresets, IResourceSpawner resourceSpawner)
+            IPushPresets pushPresets, IResourceSpawner resourceSpawner, EffectsRig effects)
         {
             _globalUpdater = updater;
             _inputs = inputs;
             _gameSettings = gameSettings;
             _pushPresets = pushPresets;
             _resourceSpawner = resourceSpawner;
+            _effects = effects;
         }
 
         public void StartGamePlay()
@@ -46,6 +48,14 @@ namespace Flame_n_Blame_Challenge.UseCases
             _ownUpdater.RegisterUpdatable(player);
             _ownUpdater.RegisterUpdatable(playerMotor);
 
+            // The effects read the player the shells just ticked, so the rig runs after them (D-013).
+            if (_effects != null)
+            {
+                _effects.Construct(player, playerMotor);
+                _effects.PlayMusic();
+                _ownUpdater.RegisterUpdatable(_effects);
+            }
+
             var burnSystem = new BurnSystem(_resourceSpawner);
             _ownUpdater.RegisterUpdatable(burnSystem);
 
@@ -61,6 +71,9 @@ namespace Flame_n_Blame_Challenge.UseCases
         {
             if (_gameStarted == false)
                 return;
+
+            // The music fades to 0 and stops only after the fade: a restart or an exit never cuts.
+            _effects?.StopMusic();
 
             _globalUpdater.RemoveUpdatable(_ownUpdater);
             _ownUpdater.Clear();

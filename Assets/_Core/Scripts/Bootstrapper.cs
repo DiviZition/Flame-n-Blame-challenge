@@ -23,6 +23,10 @@ namespace Flame_n_Blame_Challenge
         [Tooltip("The launch window, in the boot scene. Constructed with the flow at Start."), SerializeField]
         private GameplayUiShell _ui;
 
+        [Tooltip("The sound & effects rig, a child of the root: the session wires it on every load. No clips "
+            + "and no VFX prefab today, every door is null-guarded."), SerializeField]
+        private EffectsRig _effects;
+
         private Updater _gameUpdater;
         private IPlayerInput _inputs;
         private IUpdatable _inputsTick;
@@ -96,7 +100,8 @@ namespace Flame_n_Blame_Challenge
                 _inputs,
                 _gameSettingsConfig,
                 _pushPresetsConfig,
-                new ResourceSpawner(_resourcesConfig, spawnPoints[0]));
+                new ResourceSpawner(_resourcesConfig, spawnPoints[0]),
+                _effects);
 
             _session.StartGamePlay();
         }
@@ -143,6 +148,10 @@ namespace Flame_n_Blame_Challenge
                 return;
 
             _flow.RequestRunResult(_session.State.Grade);
+
+            // The one call the root makes at the result transition: the grade is the fact it already read,
+            // the sound choice lives in the rig. One state check, no rule.
+            _effects?.PlayResult(_session.State.Grade);
         }
 
         private void OnFlowState(GameFlowState state)

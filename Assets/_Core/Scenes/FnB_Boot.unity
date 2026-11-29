@@ -233,6 +233,7 @@ Transform:
   m_Children:
   - {fileID: 2112405469}
   - {fileID: 692785764}
+  - {fileID: 1833377697}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1023919931
@@ -252,6 +253,7 @@ MonoBehaviour:
   _resourcesConfig: {fileID: 11400000, guid: 3a5f3fd3e378c064e86199f280c73094, type: 2}
   _pushPresetsConfig: {fileID: 11400000, guid: eb86ba75167465f4e8fb5db6e047bf26, type: 2}
   _ui: {fileID: 692785766}
+  _effects: {fileID: 1833377698}
 --- !u!1001 &1337520292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -341,6 +343,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 92cc781c901febc4b8280ccecccf093d, type: 3}
+--- !u!1 &1833377696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1833377697}
+  - component: {fileID: 1833377698}
+  m_Layer: 0
+  m_Name: Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1833377697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833377696}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1023919930}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1833377698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833377696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ff0317ad611dd489fa242036773086, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FlameNBlame::Flame_n_Blame_Challenge.Adapters.EffectsRig
+  _musicClip: {fileID: 0}
+  _musicGain: 1
+  _musicFadeIn: 2
+  _musicFadeOut: 1.5
+  _streamClip: {fileID: 0}
+  _streamDecayPerSecond: 1
+  _stepClip: {fileID: 0}
+  _stepVolume: 1
+  _stepLength: 1.2
+  _stepVfxPrefab: {fileID: 0}
+  _stepVfxPoolSize: 6
+  _stepVfxOffset: {x: 0, y: 0, z: 0}
+  _fovBySpeed:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _fovSmoothingPerSecond: 4
+  _shakePositionAmplitude: 0.15
+  _shakeFrequency: 5
+  _victoryClip: {fileID: 0}
+  _defeatClip: {fileID: 0}
+  _resultVolume: 1
 --- !u!1 &2112405468
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ebb00d3bab31984b82dbed5c5938e2a, type: 3}
   m_Name: Score Settings
   m_EditorClassIdentifier: FlameNBlame::Flame_n_Blame_Challenge.Adapters.ScoreSettings
-  <MinScore>k__BackingField: 1000
-  <IdealScore>k__BackingField: 1400
+  <MinScorePercentThreashold>k__BackingField: 30
+  <IdealScorePercentThreashold>k__BackingField: 80
