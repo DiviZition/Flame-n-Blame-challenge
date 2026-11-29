@@ -144,7 +144,7 @@ change an ID; a superseded rule is named in the title, its Rule compressed, neve
 - **Rule:** A `test run` that does not return within 10–20 s is a **popup**, not a slow suite. Ask the user to answer it, or skip the run; a hung run burns 600 s of CLI timeout and its results are lost, so never wait it out.
 - A run that returns `no_tests` afterwards: re-run once, the suite itself is fast (~30 s).
 
-## G-042: A Button gives no hover fact, and `PointerEventData.object` no longer exists (Recorded 2026-11-26)
+## G-042: A Button gives no hover fact, and `PointerEventData.object` no longer exists (Recorded 2026-11-26 · Retired by D-061, uGUI is out of the project)
 - **Rule:** uGUI 2.6 (Unity 6) gives `Button` only `onClick`; hover and press facts come from `IPointerEnterHandler`/`IPointerExitHandler`, and the object under the pointer is `data.hovered` (a **list**), never `data.object`.
 - The handler is found by walking **up** the hierarchy and a `Button` is already a handler, so a pointer fact for a button must be taken on the **button's own** GameObject; a canvas-root shell never sees it. A TMP font reference is set as `guid:<guid>`.
 

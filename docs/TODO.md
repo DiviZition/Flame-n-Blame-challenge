@@ -29,6 +29,7 @@ done on web. Until B-001 is fixed the honest line is *editor-verified, web-unver
 
 ## Now (blocking, in this order)
 
+- [ ] **Effects system** (2026-11-29, `InterfaceAdapters/Effects`): BGM loop with smooth fade in/out on gameplay load/unload; extinguisher stream sound — `Use()` sets `stream=1`, stream decays per second, the looped sound plays while `stream>0` with gain = `stream` (smooth, no hard cuts); step audio + step VFX burst on each step; camera shake (strength + duration); FOV ramp (target + current, smooth, keeps state); win/lose one-shot sounds. No assets yet — logic only, the system reads other scripts' values, minimal dependencies.
 - [ ] **B-004:** `SpawnPlayer()` instantiates `Player.prefab` at the prefab's own origin and ignores
   `/=== World/Player Spawn Point`, so the player starts far from the hydrant. Fix: the spawner owns the position.
 - [ ] **Recover the design contract files** (`TDD.md`, `Preproduction.md`) into the repo, or delete the references.
@@ -67,13 +68,11 @@ done on web. Until B-001 is fixed the honest line is *editor-verified, web-unver
 - [ ] Sound for ignite / burn / extinguish / collapse (no VFX sound yet)
 - [ ] Location: a house full of burnables + a street with the hydrant; music + ambience
 - [ ] Menu + Play button, restart; [x] launch: the boot scene loads gameplay, session built on the load (D-052);
-  [x] built: the paper briefing window with Start/Restart and ESC pause (`GameplayUiShell`, D-054) — **needs
-  the user's play verdict** (open/close/hover/press feel), then its tests
+  [x] built: Toolkit launch/pause/result/notification windows, fire theme (D-061) — screens **approved by the user**;
+  the full live run (scene load, session, countdown, natural result) ran with 0 console errors — play verdict from the user pending
 - [ ] Game state control: menu / in-game / pause; [x] built: `GameFlow`'s three states gate the tick, the input
   tick moved to the composition root (D-053) — **needs the user's play verdict** (freeze, restart read)
-- [ ] **Launch UI perf budget (WebGL, D-007), written before code:** one overlay canvas, ≤12 UI elements,
-  one EventSystem, one static TMP mesh, no `Update()` on the shell, ≤4 live tweens (open/close/hover/press),
-  no per-frame allocation.
+- [ ] **Launch UI perf budget (WebGL, D-007), rewritten for Toolkit (D-061):** one `UIDocument`, one EventSystem, ≤12 UI elements, two dynamic font atlases 512² (display + body, ASCII), no `Update()` on the shell, ≤4 live tweens (open/close/countdown/pulse), no per-frame allocation, no full-screen fill layer behind the windows. *Editor-verified, web-unverified (B-001).*
 - [ ] Goal: extinguish the house and walk out; [x] built: the score, the grade and the end-of-run fact (`RunScoring`,
   `RunOutcome`, D-059) — **needs the user's play verdict**, then its tests
 

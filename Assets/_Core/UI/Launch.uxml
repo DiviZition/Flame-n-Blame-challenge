@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="screen-root" class="screen-root">
+        <ui:VisualElement name="top-rule" class="top-rule" />
+        <ui:VisualElement name="launch-window" class="window card launch-window">
+            <ui:VisualElement name="bracket-tl" class="bracket bracket-tl" />
+            <ui:VisualElement name="bracket-tr" class="bracket bracket-tr" />
+            <ui:VisualElement name="bracket-bl" class="bracket bracket-bl" />
+            <ui:VisualElement name="bracket-br" class="bracket bracket-br" />
+            <ui:Label name="launch-kicker" class="kicker font-body" text="FIRE CALL · STANDING ORDER" />
+            <ui:Label name="launch-headline" class="headline font-display" text="WE HAVE A FIRE&lt;color=#C33A2E&gt;!&lt;/color&gt;" />
+            <ui:VisualElement name="headline-rule" class="headline-rule" />
+            <ui:Label name="task-text" class="task font-body" text="We have a fire!" />
+            <ui:VisualElement name="launch-row" class="button-row">
+                <ui:Button name="start-button" class="btn btn-primary font-display" text="START" />
+                <ui:Button name="resume-button" class="btn btn-primary font-display" text="RESUME" />
+                <ui:Button name="restart-button" class="btn btn-secondary font-display" text="RESTART" />
+                <ui:Button name="exit-button" class="btn btn-secondary font-display" text="EXIT" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="result-window" class="window card result-window">
+            <ui:VisualElement name="rbracket-tl" class="bracket bracket-tl" />
+            <ui:VisualElement name="rbracket-tr" class="bracket bracket-tr" />
+            <ui:VisualElement name="rbracket-bl" class="bracket bracket-bl" />
+            <ui:VisualElement name="rbracket-br" class="bracket bracket-br" />
+            <ui:Label name="result-headline" class="result-headline font-display" text="Victory" />
+            <ui:VisualElement name="grade-stamp" class="grade-stamp">
+                <ui:Label name="grade-letter" class="grade-letter font-display" text="S" />
+            </ui:VisualElement>
+            <ui:Label name="result-copy" class="result-copy font-body" text="The house is out." />
+            <ui:VisualElement name="result-row" class="button-row">
+                <ui:Button name="result-restart-button" class="btn btn-primary font-display" text="RESTART" />
+                <ui:Button name="result-exit-button" class="btn btn-secondary font-display" text="BACK TO BRIEFING" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="notification" class="notification">
+            <ui:Label name="notification-text" class="notification-text font-display" text="Victory" />
+            <ui:Label name="countdown-text" class="countdown font-display" text="5" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

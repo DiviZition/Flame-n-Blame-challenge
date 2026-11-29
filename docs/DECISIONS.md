@@ -1,6 +1,6 @@
 # DECISIONS.md — Decision Log
 
-Two jobs: §Current structure (the state map, rewritten freely) and the log D-001…D-060 — the *why* of non-obvious calls, so they are not re-litigated.
+Two jobs: §Current structure (the state map, rewritten freely) and the log D-001…D-061 — the *why* of non-obvious calls, so they are not re-litigated.
 
 **Rules:** one entry = `## D-xxx: title` + `**Date · Status · supersede**` + `Decision:` + `Why:`, **≤ 10 lines per entry, ≤ 400 for the file, ≤ 320 chars per line.** Log only the non-obvious: obvious, reversible, no system impact → not logged. **Entries are editable** — Decision and Why state the rule as it
 stands today, history is in git (`git log --follow docs/DECISIONS.md`), a supersede is a name in the Status line, never a retelling. **Never in this file:** measured numbers, gate outputs, test counts, file lists, CLI commands, scene coordinates, probe values — they go to the commit body and `TODO.md`.
@@ -19,11 +19,12 @@ Inside `Domain/` and `InterfaceAdapters/`, entity subfolders `Player/`, `Burnabl
 `FireSpreadSystem`, `IHeatSink`, `RunGrade`, `RunScoring` — the run's score and grade: a pure rule over a list it is given, no world knowledge (D-059).
 
 **Adapters:** ports `IUpdatable`, `IPlayerInput`, `IGameSettings`, `IPhysicsSettings`, `IControlSettings`, `IPushPresets`, `IScoreSettings`; `PlayerInputMain`, `GameSettings`, `PhysicsSettings`, `PlayerControlSettings`, `ScoreSettings`, `PushPresets`, `ResourceSpawner`,
-`ResourcesProvider`, `PlayerMotor`, `HydrantPush`, `IgniteBurnable`, `BurnableShell`, `SmokePuffPool`, `ItemSpotsManipulator`, `GameplayUiShell`, `UiButtonFeel`. **UseCases:** `GamePlaySession`, `GameFlow` + `GameFlowState` (plain C#, no Unity types, D-053), and
+`ResourcesProvider`, `PlayerMotor`, `HydrantPush`, `IgniteBurnable`, `BurnableShell`, `SmokePuffPool`, `ItemSpotsManipulator`, `GameplayUiShell`. **UseCases:** `GamePlaySession`, `GameFlow` + `GameFlowState` (plain C#, no Unity types, D-053), and
 `RunOutcome` — the end-of-run fact the flow is driven from (D-059).
 
 **Authored assets:** `Game Settings.asset` (three references, no numbers of its own), `Physics Settings.asset` (mass, gravity, ground rate, drags, cap, jump carry), `Player Control Settings.asset` (speeds, accelerations, look),
-`Score Settings.asset` (`MinScore` and `IdealScore` — the two ends of the grade bands, D-059), `Push Presets.asset` (`[SerializeReference]` list keyed by `PushType`), `Resources.asset`.
+`Score Settings.asset` (`MinScore` and `IdealScore` — the two ends of the grade bands, D-059), `Push Presets.asset` (`[SerializeReference]` list keyed by `PushType`), `Resources.asset`; UI: `UI/Launch.uxml`, `UI/FireTheme.uss`, `UI/FirePanelSettings`, `UI/FireTextSettings`, `UI/Fonts/` dynamic-atlas font
+assets, ASCII-only, 512² (D-061).
 
 **Who talks to what:** `Bootstrapper` — in the boot scene, `DontDestroyOnLoad`, the one `Update()` — loads the gameplay scene and builds the session when that scene reports ready, resolving `SpawnPoints` once there (D-052), ticks `PlayerInputMain` every frame with no state check, gates the session graph on `GameFlow.State`,
 drives the flow from the ESC press fact — exit in Paused, the same load door as Restart (D-060) — and from the ended-run fact, and flushes the staged removal at teardown (D-053, D-059, G-044) → `Updater` → registered `IUpdatable` in registration order `Player → PlayerShell` — the shell forwards in order
@@ -35,9 +36,8 @@ puts `_BurnOrigin` on the mesh face the strongest burning neighbour stands on, w
 `Resources.asset` through `ResourceSpawner`, injected into the session and its shells (D-048, G-040). `GameplayUiShell` reacts to `GameFlow.StateChanged`: it tweens the launch window, the edge notification with the 5..1 countdown and the result window, and forwards every button — Start, Resume, Restart,
 Exit, result Restart, result Exit — to the flow's requests; Restart and Exit are the same load door (D-054, D-060).
 
-**Boot scene `Assets/_Core/Scenes/FnB_Boot.unity`:** the root `Bootstrapper`, with `Ui` (Canvas – Screen Space Overlay, CanvasScaler, GraphicRaycaster, `GameplayUiShell`) → `PaperPanel` (Image + CanvasGroup) → `PanelInner`, `TaskText` and a `ButtonRow` of
-`ButtonResume`, `ButtonStart`, `ButtonRestart`, `ButtonExit` — `HorizontalLayoutGroup` + `ContentSizeFitter` center the row, `LayoutElement` sizes each button, `UiButtonFeel` sits on each button — then `ResultPanel` → `PanelInner` → `HeadlineText`, `AccentLine`, `GradeText`, `ResultCopy` and a `ButtonRow` of the result
-`ButtonRestart` + `ButtonExit`, and `Notification` pinned to the bottom-right edge with `HeadlineText` + `CountdownText`; `EventSystem` (`InputSystemUIInputModule`, G-043) — all of it under the persistent root, so the UI survives every reload (D-054). No camera, no light.
+**Boot scene `Assets/_Core/Scenes/FnB_Boot.unity`:** the root `Bootstrapper`, with `Ui` (`UIDocument` + `GameplayUiShell`): one UXML tree `Launch.uxml` — launch window with the Start/Resume/Restart/Exit buttons, result window with the grade stamp, edge notification with the countdown — themed by the one `FireTheme.uss` the
+shell adds (D-061); `EventSystem` (`InputSystemUIInputModule`, G-043) — all under the persistent root, so the UI survives every reload (D-054). No camera, no light.
 It is build index 0, `FnB_Gameplay` index 1, the stale `SampleScene` entry is gone (G-003 closed).
 
 **Scene `Assets/_Core/Scenes/FnB_Gameplay.unity`:** `=== System` → `BenchMark` + Main Camera (CinemachineBrain); `=== World` → light + `GrayBox Level` (Ground, `Hydrant` with `HydrantPush` and `PushDirection` pitched −45°, `Slope`, `Reference Cube`), `++ Spawn Points` (`SpawnPoints` +
@@ -384,4 +384,14 @@ house the level will be, not fitted to the test prop.
   burned; before the first ignition there is nothing to score. Grades: `F` below `MinScore`, `S` at or above `IdealScore`, and `C`/`B`/`A` as three equal bands linearly between them. Victory and defeat share one window, built in Phase 2 — today the rule, the flow state and the drive from the fact, no UI.
 - **Why:** A sum over surviving props needs no accumulator, no timer and nothing to keep in step, and a burnt prop is exactly the loss the eye already saw. "No fire left on the map" is an aggregate no Unity event reports, so a scan over the list is
   the honest mechanism. The band denominator is authored (`IdealScore − MinScore`), never a live value, so the degenerate case is zero, not NaN (G-023).
+
+## D-060: ESC in Paused is exit, not resume — the menu leaves through the load door
+- **2026-11-26 · Accepted**
+- **Decision:** In Paused, ESC requests exit to Briefing through `RestartRequested` — the same load door as Restart (dispose + load); Resume stays a button click on the shell. The root keeps one state check per fact, no exit rule.
+- **Why:** A web build cannot quit the application (D-007), so "exit" must land on the menu, and reusing the existing load door keeps the root free of a second door.
+
+## D-061: UI Toolkit replaces the uGUI canvas — the design lives as text, not as scene YAML
+- **2026-11-29 · Accepted**
+- **Decision:** UI is one `UIDocument` under the persistent root (D-054): the whole tree in `Launch.uxml`, all style in one `FireTheme.uss` with palette custom properties; hover/press are USS `:hover`/`:active` transitions, `UiButtonFeel` deleted.
+- **Why:** UXML/USS are plain text the agent writes, diffs and pixel-verifies; canvas layout in scene YAML is a landmine (G-019). Toolkit needs its own TextCore font assets (dynamic 512² atlases, ASCII-only for web), TMP untouched. WebGL risks logged in TODO (B-001).
 
