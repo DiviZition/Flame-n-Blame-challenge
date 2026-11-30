@@ -233,6 +233,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             else if (contactPoint.HasValue && !_originLocked)
                 _burnPointLocal = surfaceLocal;
 
+            Debug.Log($"{_burnable} got {amount} fire influence");
             _burnable.AffectIgnitionStrength(amount);
         }
 

@@ -17128,6 +17128,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1922100569534300706, guid: 497adac62103b4c4eb1694fbf72f70f2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1874168309}
+    - targetCorrespondingSourceObject: {fileID: 1922100569534300706, guid: 497adac62103b4c4eb1694fbf72f70f2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1874168310}
   m_SourcePrefab: {fileID: 100100000, guid: 497adac62103b4c4eb1694fbf72f70f2, type: 3}
 --- !u!1 &37601142 stripped
 GameObject:
@@ -34358,6 +34361,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: T_table2 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4076345392733469919, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6330055488523183898, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
     m_RemovedGameObjects: []
@@ -42982,7 +42989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -48078,7 +48085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -98738,6 +98745,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: T_ceiling_lamp4 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3860105146826866656, guid: b97038f4a83fb69458847d751ebe75a9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4528942826858603866, guid: b97038f4a83fb69458847d751ebe75a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -128857,7 +128868,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -146929,6 +146940,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: T_grill_spatula (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1322198668705278136, guid: 5c05a30073a975146972ea4af3b673ec, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1806704327790457346, guid: 5c05a30073a975146972ea4af3b673ec, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.08753263
@@ -152531,6 +152546,10 @@ PrefabInstance:
     - target: {fileID: 6448542553284678527, guid: 98fa1305153e9de409ab925cd5427224, type: 3}
       propertyPath: m_Name
       value: T_tray1 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6448542553284678527, guid: 98fa1305153e9de409ab925cd5427224, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1448089233062161176, guid: 98fa1305153e9de409ab925cd5427224, type: 3}
@@ -163387,6 +163406,10 @@ PrefabInstance:
     - target: {fileID: 4076345392733469919, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
       propertyPath: m_Name
       value: T_table2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076345392733469919, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6330055488523183898, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
@@ -193881,7 +193904,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -258986,7 +259009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8294766941289273850, guid: d0dbb9279ca43c44b98ed9f2fc38f899, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.70710677
       objectReference: {fileID: 0}
     - target: {fileID: 8294766941289273850, guid: d0dbb9279ca43c44b98ed9f2fc38f899, type: 3}
       propertyPath: m_LocalRotation.x
@@ -279988,7 +280011,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -314068,13 +314091,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Extinguisher Weak (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 1924563718420628113, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.000000007450579
+      objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxResource
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -347391,7 +347418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -351638,7 +351665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -351824,6 +351851,10 @@ PrefabInstance:
     - target: {fileID: 4076345392733469919, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
       propertyPath: m_Name
       value: T_table2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076345392733469919, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6330055488523183898, guid: 07baa0b6e089fc443b662083c4937b1e, type: 3}
@@ -379436,7 +379467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -565682,9 +565713,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 843575488}
     m_Modifications:
+    - target: {fileID: 474699011084166723, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 741216345488739705, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4470906268478536508, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5117856395548640124, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_Name
       value: T_bike1 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5117856395548640124, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5474243075956791679, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5498217752148777414, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_LocalScale.x
@@ -565737,6 +565788,14 @@ PrefabInstance:
     - target: {fileID: 5498217752148777414, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6563104205189386534, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6834658324434143251, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5010128089754661218, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
@@ -577244,9 +577303,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 843575488}
     m_Modifications:
+    - target: {fileID: 474699011084166723, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 741216345488739705, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4470906268478536508, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5117856395548640124, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_Name
       value: T_bike1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5117856395548640124, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5474243075956791679, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5498217752148777414, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_LocalScale.x
@@ -577299,6 +577378,14 @@ PrefabInstance:
     - target: {fileID: 5498217752148777414, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6563104205189386534, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6834658324434143251, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5010128089754661218, guid: 64b7769c416c77b478f6866cb5f41db2, type: 3}
@@ -609092,7 +609179,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -649229,6 +649316,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: T_tray1 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 6448542553284678527, guid: 98fa1305153e9de409ab925cd5427224, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1448089233062161176, guid: 98fa1305153e9de409ab925cd5427224, type: 3}
     m_RemovedGameObjects: []
@@ -657552,6 +657643,27 @@ MonoBehaviour:
   _smokeScaleRange: {x: 0.3, y: 3}
   IgnitionStrength: 0
   CurrentBurnDurability: 0
+--- !u!135 &1874168310
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37601142}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.14
+  m_Center: {x: 0.00007760525, y: -0.19071507, z: 0.102278806}
 --- !u!1001 &1874304863
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -723899,7 +724011,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!215 &2031961647
 ReflectionProbe:
   m_ObjectHideFlags: 0
@@ -724291,7 +724403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime
@@ -724365,7 +724477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 0.2
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime

@@ -4785,7 +4785,7 @@ MonoBehaviour:
   _emptyResourceParticle: {fileID: 3017320753821605765}
   _sprayCastStartPointOffset: {x: 0, y: 0, z: 1.19}
   _sprayLength: 3
-  _sprayRadius: 0.2
+  _sprayRadius: 0.4
   _burnablesMask:
     serializedVersion: 2
     m_Bits: 128

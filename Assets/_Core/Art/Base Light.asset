@@ -26,7 +26,7 @@ MonoBehaviour:
         position: {x: 0, y: 0, z: 0}
         rotation: {x: 0, y: 0, z: 0}
         scale: {x: 1, y: 1, z: 1}
-        color: {r: 0.9245283, g: 0.664722, b: 0.5189569, a: 1}
+        color: {r: 1, g: 1, b: 1, a: 1}
         mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
         posterize: 1
         posterizationSteps: 15
@@ -105,7 +105,7 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-        range: 15
+        range: 10
         intensity: 2
         smoothness: 3
         isSpotlight: 0

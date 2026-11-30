@@ -13,27 +13,27 @@ namespace Flame_n_Blame_Challenge.Adapters
     /// WebGL budget (TODO.md): 32 puffs alive, 12 particles each.
     public class SmokePuffPool : MonoBehaviour
     {
-        [SerializeField] private GameObject _puffPrefab;
+        [SerializeField] private ParticleSystem _puffPrefab;
         [SerializeField] private int _capacity = 32;
         [SerializeField] private float _minScale = 0.4f;
         [SerializeField] private float _maxScale = 1.2f;
 
-        private readonly List<VisualEffect> _slots = new(32);
+        private List<ParticleSystem> _slots;
         private int _next;
 
         /// Composition: the slots exist from the start, as children, inactive. The session calls this before
         /// any shell can ask for a puff.
         public void Construct()
         {
+            _slots = new(_capacity);
             _slots.Clear();
             _next = 0;
 
             for (int i = 0; i < _capacity; i++)
             {
-                GameObject puff = Instantiate(_puffPrefab, transform);
-                VisualEffect effect = puff.GetComponent<VisualEffect>();
-                puff.SetActive(false);
-                _slots.Add(effect);
+                ParticleSystem puff = Instantiate(_puffPrefab, transform);
+                puff.gameObject.SetActive(false);
+                _slots.Add(puff);
             }
         }
 
@@ -42,7 +42,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             if (_slots.Count == 0)
                 return;
 
-            VisualEffect puff = _slots[_next];
+            ParticleSystem puff = _slots[_next];
             _next = (_next + 1) % _slots.Count;
 
             Transform slot = puff.transform;
@@ -52,7 +52,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             // The slot is a child of the pool, inactive between plays. A slot is reused while its effect's
             // simulation may still be running, so the pool re-inits it before playing — the effect's Clear().
             slot.gameObject.SetActive(true);
-            puff.Reinit();
+            puff.Clear();
             puff.Play();
         }
     }

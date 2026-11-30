@@ -1,95 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1233149941 &-6042951648165959115
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps09_{-6042951648165959115}
-  m_AudioClip: {fileID: 8300000, guid: 753fa33b7f6f1fb4f9962beea1e0e1a3, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &-1484300457587081363
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps08_{-1484300457587081363}
-  m_AudioClip: {fileID: 8300000, guid: 7686fc229a855604285930fa9825fc80, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &-606513286632025899
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps12_{-606513286632025899}
-  m_AudioClip: {fileID: 8300000, guid: 7b9b1014b79cc624abec6bb90af9546f, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &1203470586134539646
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps10_{1203470586134539646}
-  m_AudioClip: {fileID: 8300000, guid: b7976d94497e0704880155be20ae1cd5, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &3326712784296980616
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps11_{3326712784296980616}
-  m_AudioClip: {fileID: 8300000, guid: 8c9e775650d72cd4dafef8df3e41ca3a, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &3907805797167495961
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps06_{3907805797167495961}
-  m_AudioClip: {fileID: 8300000, guid: 932b2c2dbf0cfb34c9ee27ef74157fca, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &4870945826322051341
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps07_{4870945826322051341}
-  m_AudioClip: {fileID: 8300000, guid: 7e690b37fff157e46aaa10cf7c3da3b7, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &5886475721684988340
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps04_{5886475721684988340}
-  m_AudioClip: {fileID: 8300000, guid: 85b31250787b9444ca7cfd5dbe5b5213, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &6068126346356109190
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ConcreteSingelSteps05_{6068126346356109190}
-  m_AudioClip: {fileID: 8300000, guid: dfa744ed557414c4294620721748e5ef, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
 --- !u!1307931743 &6418180475301049370
 AudioRandomContainer:
   m_ObjectHideFlags: 0
@@ -105,17 +15,8 @@ AudioRandomContainer:
   m_PitchRandomizationRange: {x: 0, y: 0}
   m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
   m_LoopCountRandomizationRange: {x: 0, y: 0}
-  m_Elements:
-  - {fileID: 5886475721684988340}
-  - {fileID: 6068126346356109190}
-  - {fileID: 3907805797167495961}
-  - {fileID: 4870945826322051341}
-  - {fileID: -1484300457587081363}
-  - {fileID: -6042951648165959115}
-  - {fileID: 1203470586134539646}
-  - {fileID: 3326712784296980616}
-  - {fileID: -606513286632025899}
-  m_AvoidRepeatingLast: 5
+  m_Elements: []
+  m_AvoidRepeatingLast: 0
   m_PlaybackMode: 2
   m_TriggerMode: 1
   m_AutomaticTriggerMode: 1

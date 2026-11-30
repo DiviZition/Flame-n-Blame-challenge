@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1ec23c45e5af4a44b5dbafa6dfed279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FlameNBlame::Flame_n_Blame_Challenge.Adapters.SmokePuffPool
-  _puffPrefab: {fileID: 3867129706933078252, guid: 7cd0366bb44cecc44b3b6ea9814e11f3, type: 3}
+  _puffPrefab: {fileID: 1577990722057065621, guid: 746f249787394c741aee339cee9ab2d2, type: 3}
   _capacity: 64
   _minScale: 0.4
   _maxScale: 2

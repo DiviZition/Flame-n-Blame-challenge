@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Name: AtanOutlineFeature
   m_EditorClassIdentifier: Assembly-CSharp::AtanOutline.Rendering.AtanOutlineFeature
   m_Active: 0
-  displayType: 1
+  displayType: 3
   data:
     settings: {fileID: 11400000, guid: 5ad9d9ffa03246044919578290ee0b15, type: 2}
   outlineMaterial: {fileID: 2100000, guid: b54a78f5f42da784a843d8d632b1a621, type: 2}

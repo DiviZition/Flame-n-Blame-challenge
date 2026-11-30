@@ -334,8 +334,12 @@ namespace Flame_n_Blame_Challenge.Adapters
 
         private void OnStep()
         {
-            if (_stepSource != null && _stepClips != null)
-                _stepSource.PlayOneShot(_stepClips[UnityEngine.Random.Range(0, _stepClips.Length)], _stepVolume);
+            if (_stepSource != null && _stepClips != null && _stepClips.Length > 0)
+            {
+                _stepSource.volume = _stepVolume;
+                _stepSource.clip = _stepClips[UnityEngine.Random.Range(0, _stepClips.Length)];
+                _stepSource.Play();
+            }
 
             SpawnStepVfx();
             _stepsPlayed++;

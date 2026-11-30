@@ -114,6 +114,7 @@ namespace Flame_n_Blame_Challenge.Domain
             _preset = preset;
             Position = position;
             CurrentDurability = preset.MaxBurnDurability;
+            IgnitionStrength = 0;
         }
 
         public void AffectIgnitionStrength(float amount)
