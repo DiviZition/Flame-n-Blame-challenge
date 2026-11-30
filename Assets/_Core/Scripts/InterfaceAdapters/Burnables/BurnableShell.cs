@@ -44,21 +44,25 @@ namespace Flame_n_Blame_Challenge.Adapters
         [field: SerializeField] public BurnablePreset Preset { get; private set; }
         [SerializeField] private MeshRenderer[] _surfaces;
         [SerializeField] private GameObject _burnRoot;   // hidden when the object burns out
-        [SerializeField] private ParticleSystem _fireParticles;
-        [SerializeField] private ParticleSystem _smokeParticles;
+        [SerializeField] private ParticleSystem _fireParticlesInstance;
+        [SerializeField] private ParticleSystem _smokeParticlesInstance;
+
+        [Header("Particles Prefabs to spawn if absent")]
+        [SerializeField] private ParticleSystem _fireParticlesPrefab;
+        [SerializeField] private ParticleSystem _smokeParticlesPrefab;
 
         // The shell's own look numbers, per prefab. Nothing here is a domain parameter (D-043).
         [Header("Look Settings")]
         [Tooltip("Fire particle emission at FireLevel 1: the rate is the shell's, the level is the domain's.")]
-        [SerializeField] private float _fireParticlesPerSecond = 24f;
+        [SerializeField] private float _fireParticlesPerSecond = 18f;
         [Tooltip("Smoke particle emission at IgnitionStrength 1, on the full heat axis.")]
         [SerializeField] private float _smokeParticlesPerSecond = 14f;
         [Tooltip("Fire particle scale at Charredness 0, per axis — the scale the fire starts at, as a share "
             + "of the authored scale."), SerializeField]
-        private Vector2 _fireScaleRange = new Vector2(0.2f, 0.2f);
+        private Vector2 _fireScaleRange = new Vector2(0.2f, 2f);
 
         [Tooltip("Smoke particle scale at heat 0, per axis."), SerializeField]
-        private Vector2 _smokeScaleRange = new Vector2(0.2f, 0.2f);
+        private Vector2 _smokeScaleRange = new Vector2(0.3f, 3f);
 
         #region Readonly Info
 #if UNITY_EDITOR
@@ -95,8 +99,17 @@ namespace Flame_n_Blame_Challenge.Adapters
 
         private void OnValidate()
         {
-            if (_surfaces.Length <= 0)
+            if (_surfaces == null || _surfaces.Length <= 0)
                 _surfaces = this.GetComponentsInChildren<MeshRenderer>(false);
+
+            if (_burnRoot == null)
+                _burnRoot = this.gameObject;
+
+            if (_fireParticlesInstance == null)
+                _fireParticlesInstance = Instantiate(_fireParticlesPrefab, transform);
+
+            if (_smokeParticlesInstance == null)
+                _smokeParticlesInstance = Instantiate(_smokeParticlesPrefab, transform);
         }
 
         private void Awake()
@@ -137,8 +150,8 @@ namespace Flame_n_Blame_Challenge.Adapters
                 _meshMaxLocal = Vector3.Max(_meshMaxLocal, _cornersLocal[c]);
             }
 
-            CacheChain(_fireParticles, out _fireChain, out _fireBaseScales);
-            CacheChain(_smokeParticles, out _smokeChain, out _smokeBaseScales);
+            CacheChain(_fireParticlesInstance, out _fireChain, out _fireBaseScales);
+            CacheChain(_smokeParticlesInstance, out _smokeChain, out _smokeBaseScales);
         }
 
         /// The system's root plus everything nested under it, with the authored scale of each. The root comes
@@ -264,8 +277,8 @@ namespace Flame_n_Blame_Challenge.Adapters
                 surface.SetPropertyBlock(_block);
             }
 
-            CopyEmission(_fireParticles, _fireParticlesPerSecond, _burnable.FireLevel);
-            CopyEmission(_smokeParticles, _smokeParticlesPerSecond,
+            CopyEmission(_fireParticlesInstance, _fireParticlesPerSecond, _burnable.FireLevel);
+            CopyEmission(_smokeParticlesInstance, _smokeParticlesPerSecond,
                 _burnable.IsBurnedOut ? 0f : _burnable.IgnitionStrength);
 
             MoveChain(_fireChain, _fireBaseScales, _burnable.Charredness, Mathf.Lerp(_fireScaleRange.x , _fireScaleRange.y, _burnable.Charredness));

@@ -3,6 +3,8 @@ using PrimeTween;
 using System;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Audio;
+
 
 namespace Flame_n_Blame_Challenge.Adapters
 {
@@ -55,7 +57,7 @@ namespace Flame_n_Blame_Challenge.Adapters
         private float _streamDecayPerSecond = 1f;
 
         [Tooltip("Step sound, one-shot. Null today."), SerializeField]
-        private AudioClip _stepClip;
+        private AudioClip[] _stepClips;
 
         [Tooltip("Step loudness, 0..1."), SerializeField]
         private float _stepVolume = 1f;
@@ -156,7 +158,6 @@ namespace Flame_n_Blame_Challenge.Adapters
             _lastResource = UninitialisedResource;
             _stepsPlayed = 0;
 
-            _stream = new ExtinguisherStream(_streamDecayPerSecond, ApplyStreamGain);
             _rhythm = new FootstepRhythm(player, _stepLength, OnStep);
             _fov = new FovRamp(player, _fovBySpeed, _fovSmoothingPerSecond, ApplyFov);
             _shake = new CameraShake(ApplyShake);
@@ -194,6 +195,7 @@ namespace Flame_n_Blame_Challenge.Adapters
         {
             if (_musicSource == null || _musicSource.clip == null)
                 return;
+
 
             _musicFade.Stop();
             _musicSource.volume = 0f;
@@ -268,7 +270,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             // Only the facts the tick can deliver are ticked: the use poll, the step rhythm, the fov chase.
             // The gains that must keep flowing while the tick is gated (the stream, the shake) are written
             // by their own tween callbacks, not here.
-            DetectExtinguisherUse();
+            DetectExtinguisherUseInHandHand();
             _rhythm.UpdateLogic(deltaTime);
             _fov.UpdateLogic(deltaTime);
         }
@@ -281,11 +283,12 @@ namespace Flame_n_Blame_Challenge.Adapters
             _noise.AmplitudeGain = gain;
         }
 
-        private void DetectExtinguisherUse()
+        private void DetectExtinguisherUseInHandHand()
         {
-            IHoldable slot = _player.ItemsHandler.RightHand.Slot ?? _player.ItemsHandler.LeftHand.Slot;
+            IHoldable leftSlot = _player.ItemsHandler.LeftHand.Slot;
+            IHoldable rightSlot = _player.ItemsHandler.RightHand.Slot;
 
-            if (slot is not ExtinguisherItem item)
+            if (leftSlot is not ExtinguisherItem item)
             {
                 _lastResource = UninitialisedResource;
                 return;
@@ -307,6 +310,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             if (_streamSource == null || _streamSource.clip == null)
                 return;
 
+            Debug.Log(gain);
             if (gain > 0f)
             {
                 _streamSource.volume = gain;
@@ -330,8 +334,8 @@ namespace Flame_n_Blame_Challenge.Adapters
 
         private void OnStep()
         {
-            if (_stepSource != null && _stepClip != null)
-                _stepSource.PlayOneShot(_stepClip, _stepVolume);
+            if (_stepSource != null && _stepClips != null)
+                _stepSource.PlayOneShot(_stepClips[UnityEngine.Random.Range(0, _stepClips.Length)], _stepVolume);
 
             SpawnStepVfx();
             _stepsPlayed++;

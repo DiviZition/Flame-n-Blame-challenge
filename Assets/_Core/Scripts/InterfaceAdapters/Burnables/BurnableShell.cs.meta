@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 85aa185e5ae7d03428ed61a28bb731ac
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _burnRoot: {instanceID: 0}
+  - _fireParticlesInstance: {instanceID: 0}
+  - _smokeParticlesInstance: {instanceID: 0}
+  - _fireParticlesPrefab: {fileID: 1807991749668268948, guid: 77e2cbb56b08f4b42b8d4df631e9a63a, type: 3}
+  - _smokeParticlesPrefab: {fileID: 9017031414701214364, guid: 38133c9dcca607140852caef0bb96425, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -31,7 +31,7 @@ namespace Flame_n_Blame_Challenge.Adapters
             if (_player.Movement.IsGrounded == false)
                 return;
 
-            _travelled += _player.Velocity.magnitude * deltaTime;
+            _travelled += GetHorizontalVelocity().magnitude * deltaTime;
 
             // The remainder stays in phase, so the next step counts the distance actually travelled, not
             // a clock. One step per tick is all sane speeds can ask for.
@@ -41,5 +41,7 @@ namespace Flame_n_Blame_Challenge.Adapters
                 _onStep();
             }
         }
+
+        private Vector2 GetHorizontalVelocity() => new Vector2(_player.Velocity.x, _player.Velocity.z);
     }
 }

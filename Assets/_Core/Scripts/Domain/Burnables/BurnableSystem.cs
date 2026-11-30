@@ -175,14 +175,14 @@ namespace Flame_n_Blame_Challenge.Domain
         [Tooltip("HP the fire eats. Full fire eats MaxBurnIntensity HP a second, so **the burn length in "
             + "seconds is MaxBurnDurability / MaxBurnIntensity**: 4 / 0.1 = 40 s, 1 / 1 = 1 s. 0 = burns out at "
             + "once. Resistance is not in this path."), SerializeField]
-        private float _maxBurnDurability = 4f;
+        private float _maxBurnDurability = 7f;
 
         [Tooltip("Heat the body gives out at full fire, in axis units per second. It feeds the neighbours "
             + "(0.1 at a 3 m reach is the ~10 s ignition rule of D-008), eats the durability, **and drives the "
             + "body's own ramp** (D-045): the ramp is (1 − threshold) / MaxBurnIntensity, so 1 = full fire in "
             + "~2.8 s, 0.1 in ~28 s. A stream that douses must be stronger than this times FireResistance "
             + "(G-034)."), SerializeField]
-        private float _maxBurnIntensity = 0.1f;
+        private float _maxBurnIntensity = 0.05f;
 
         [Tooltip("How far this body's fire reaches at full fire, in metres. Neighbours "
             + "inside it gain heat, quadratic falloff."), SerializeField]
@@ -191,7 +191,7 @@ namespace Flame_n_Blame_Challenge.Domain
         [Tooltip("Points this prop is worth if it does not burn out. The run's score is the sum over the props "
             + "that survive, so a burnt prop is points the player did not get (D-059): author the big, durable "
             + "props above the small ones, and the total over the level is the ideal score."), SerializeField]
-        private float _scoreValue = 500f;
+        private float _scoreValue = 100f;
 
         public float IgnitionThreshold => _ignitionThreshold;
         public float FireResistance => _fireResistance;

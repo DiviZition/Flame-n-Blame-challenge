@@ -272,11 +272,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _sprayRadius
-      value: 1
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _extinguishAffect
-      value: -0.9
+      value: -0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5783308888000899241, guid: c468d3c745a9d334b9f7856218c613c6, type: 3}
       propertyPath: _maxTargetsPerTime

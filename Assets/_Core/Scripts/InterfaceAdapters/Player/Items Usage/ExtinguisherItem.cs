@@ -28,7 +28,7 @@ namespace Flame_n_Blame_Challenge.Adapters
         public void Use(Player playerDomain)
         {
             if (_burnablesHit == null)
-                _burnablesHit = new Collider[_maxTargetsPerTime];
+                _burnablesHit = new Collider[36];
 
             if (CurrentResource == -100)
                 CurrentResource = _maxResource;
@@ -53,7 +53,6 @@ namespace Flame_n_Blame_Challenge.Adapters
 
         private void ExtinguishBurnables()
         {
-            //Vector3 castStartPoint = Transform.TransformPoint(_sprayCastStartPointOffset);
             Vector3 castStartPoint = Transform.position + Transform.rotation * _sprayCastStartPointOffset;
             int hitCount = Physics.OverlapCapsuleNonAlloc(
                 point0: castStartPoint, 
@@ -62,13 +61,16 @@ namespace Flame_n_Blame_Challenge.Adapters
                 results: _burnablesHit,
                 layerMask: _burnablesMask);
 
-            Debug.Log($"found {hitCount} burnables");
             for (int i = 0; i < hitCount; i++)
             {
+                byte affectedBurnables = 0;
+                if (affectedBurnables >= _maxTargetsPerTime)
+                    break;
+
                 if(_burnablesHit[i].TryGetComponent(out BurnableShell burnableShell))
                 {
-                    Debug.Log($"Extinguishing: {burnableShell}");
                     burnableShell.ApplyStream(_extinguishAffect, Transform.position);
+                    affectedBurnables++;
                 }
             }
         }

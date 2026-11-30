@@ -43,6 +43,7 @@ Material:
     m_Floats:
     - _AddPrecomputedVelocity: 1
     - _AlphaCutoff: 0.5
+    - _Brightness: 1
     - _Fluctuation: 1
     - _FluctuationAmount: 0
     - _FluctuationScale: 0
@@ -80,6 +81,7 @@ Material:
     - _UseNormal: 0
     - _UsePosterization: 1
     - _UseSineVariation: 1
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Color: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}

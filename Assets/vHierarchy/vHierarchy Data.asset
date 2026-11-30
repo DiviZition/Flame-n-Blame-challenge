@@ -27,6 +27,11 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-971959110-0
         - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-5576558638705731597-1699773035
         - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-1099765531409040916-1699773035
+        - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-1924594401-0
+        - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-1547504966-0
+        - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-1601395683-0
+        - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-65886840-0
+        - globalObjectIdString: GlobalObjectId_V1-2-41668cae782432949a6f38a5c12b96e4-1888144607-0
         values:
         - colorIndex: 0
           iconNameOrGuid: ParticleSystem Icon
@@ -54,6 +59,26 @@ MonoBehaviour:
           isColorRecursive: 0
         - colorIndex: 0
           iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: ScriptableObject Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Terrain Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 5
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 7
+          iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 0
     - goDatas_byGlobalId:

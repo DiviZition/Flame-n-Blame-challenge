@@ -47,7 +47,7 @@ Material:
     - _FlamePolyRadius: 0.26
     - _FlamePolySides: 6.75
     - _FlickerSpeed: 0.25
-    - _OutlineWidth: 0.012
+    - _OutlineWidth: 0
     - _ShellBase: 0.02
     - _ShellHeight: 0.35
     - _ShellLevels: 3

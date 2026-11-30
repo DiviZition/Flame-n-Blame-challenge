@@ -4776,7 +4776,7 @@ MonoBehaviour:
   _collider: {fileID: 7405104645118827727}
   _rigidbody: {fileID: 8738625535693093067}
   <UseCoolDown>k__BackingField: 0.2
-  _extinguishAffect: -0.2
+  _extinguishAffect: -0.15
   _maxResource: 10
   _maxTargetsPerTime: 4
   _pushPresets: {fileID: 11400000, guid: eb86ba75167465f4e8fb5db6e047bf26, type: 2}
@@ -4785,7 +4785,7 @@ MonoBehaviour:
   _emptyResourceParticle: {fileID: 3017320753821605765}
   _sprayCastStartPointOffset: {x: 0, y: 0, z: 1.19}
   _sprayLength: 3
-  _sprayRadius: 0.8
+  _sprayRadius: 0.2
   _burnablesMask:
     serializedVersion: 2
     m_Bits: 128

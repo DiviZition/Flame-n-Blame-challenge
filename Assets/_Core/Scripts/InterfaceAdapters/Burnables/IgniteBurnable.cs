@@ -24,6 +24,12 @@ namespace Flame_n_Blame_Challenge.Adapters
         [Tooltip("The prop's shell. Its stream door is the only way heat reaches the body (D-046)."), SerializeField]
         private BurnableShell _shell;
 
+        private void OnValidate()
+        {
+            if (_shell == null)
+                _shell = this.GetComponent<BurnableShell>();
+        }
+
         private void Start()
         {
             if (_shell == null)
